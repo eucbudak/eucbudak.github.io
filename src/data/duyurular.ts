@@ -38,16 +38,6 @@ export const gunler: TakvimGun[] = [
 // Sıra: gunler ile birebir (18..31)
 export const satirlar: TakvimSatir[] = [
   {
-    ad: 'QWORK · Mimar Sinan',
-    altBaslik: '09:00 – 19:00',
-    durum: ['A','K','A','A','A','A','A','A','A','K','K','K','K','A'],
-  },
-  {
-    ad: 'QWORK · Mimar Sinan',
-    altBaslik: '19:00 – 23:00',
-    durum: ['A','K','A','A','A','A','A','A','A','K','K','K','K','A'],
-  },
-  {
     ad: 'KNT Akademi Efeler',
     durum: ['A','K','A','A','A','A','A','A','K','K','K','K','K','K'],
   },

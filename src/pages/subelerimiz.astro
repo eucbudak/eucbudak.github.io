@@ -5,13 +5,6 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 
 const branches = [
   {
-    name:    'Efeler Ortaokul',
-    city:    'Aydın / Efeler',
-    address: 'Mimar Sinan Mahallesi 2427 Sokak No:30 Efeler Aydın',
-    phone:   '0532 131 44 09',
-    img:     '/kurum.jpg',
-  },
-  {
     name:    'Efeler Lise',
     city:    'Aydın / Efeler',
     address: 'Mimar Sinan Mahallesi Efekent Bulvarı No:32 (Sarı Zeybek Bisiklet karşısı) Efeler Aydın',
@@ -45,7 +38,7 @@ const branches = [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {branches.map(branch => (
           <article class="group rounded-3xl border border-border overflow-hidden bg-white hover:shadow-lg transition-shadow duration-200">
             <div class="aspect-[16/9] overflow-hidden bg-surface">
