@@ -16,9 +16,10 @@
 const SHEET_NAME = 'Başvurular';
 const SINIFLAR = ['4', '5', '6', '7'];
 const GUNLER = ['13 Şubat 2027 Cumartesi', '14 Şubat 2027 Pazar'];
-const HEADERS = ['Başvuru Zamanı', 'Öğrenci Adı Soyadı', 'Veli Adı Soyadı', 'Okulu', 'Sınıf', 'Sınav Günü', 'Veli Telefonu', 'KVKK Açık Rıza'];
+const SAATLER = ['10:00', '13:00', '16:00'];
+const HEADERS = ['Başvuru Zamanı', 'Öğrenci Adı Soyadı', 'Veli Adı Soyadı', 'Okulu', 'Sınıf', 'Sınav Günü', 'Sınav Saati', 'Veli Telefonu', 'KVKK Açık Rıza'];
 // Aydınlatma/rıza metni değişirse sürümü artırın; hangi metne onay verildiği kayıtta durur.
-const KVKK_SURUM = 'v1 (11.12.2026)';
+const KVKK_SURUM = 'v2 (11.12.2026)';
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -27,6 +28,10 @@ function sheet_() {
     sh = ss.insertSheet(SHEET_NAME);
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
+  } else if (sh.getRange(1, 7).getValue() !== 'Sınav Saati') {
+    // Saat sütunu eklenmeden önce oluşturulmuş tablo: "Sınav Günü"nden sonra sütun aç.
+    sh.insertColumnAfter(6);
+    sh.getRange(1, 7).setValue('Sınav Saati');
   }
   return sh;
 }
@@ -57,6 +62,7 @@ function doPost(e) {
   const okul = clean_(data.okul);
   const sinif = clean_(data.sinif);
   const gun = clean_(data.gun);
+  const saat = clean_(data.saat);
   // 5XX XXX XX XX biçimine indir (0 veya +90 önekleri atılır).
   const telefon = String(data.telefon || '').replace(/\D/g, '').replace(/^(90|0)(?=5\d{9}$)/, '');
 
@@ -65,6 +71,7 @@ function doPost(e) {
   if (okul.length < 2) return json_({ ok: false, error: 'Öğrencinin okulunu yazın.' });
   if (SINIFLAR.indexOf(sinif) === -1) return json_({ ok: false, error: 'Geçerli bir sınıf seçin.' });
   if (GUNLER.indexOf(gun) === -1) return json_({ ok: false, error: 'Geçerli bir sınav günü seçin.' });
+  if (SAATLER.indexOf(saat) === -1) return json_({ ok: false, error: 'Geçerli bir sınav saati seçin.' });
   if (!/^5\d{9}$/.test(telefon)) return json_({ ok: false, error: 'Geçerli bir cep telefonu numarası girin (05XX XXX XX XX).' });
   if (data.kvkk !== true) return json_({ ok: false, error: 'Başvuru için KVKK aydınlatma metnini onaylamanız gerekir.' });
 
@@ -73,7 +80,7 @@ function doPost(e) {
   try {
     // Formül enjeksiyonunu önlemek için baştaki = + - @ karakterlerini etkisizleştir.
     const safe = function (s) { return /^[=+\-@]/.test(s) ? "'" + s : s; };
-    sheet_().appendRow([new Date(), safe(ogrenci), safe(veli), safe(okul), sinif, gun, "'0" + telefon, 'Onaylandı — ' + KVKK_SURUM]);
+    sheet_().appendRow([new Date(), safe(ogrenci), safe(veli), safe(okul), sinif, gun, "'" + saat, "'0" + telefon, 'Onaylandı — ' + KVKK_SURUM]);
     return json_({ ok: true });
   } finally {
     lock.releaseLock();

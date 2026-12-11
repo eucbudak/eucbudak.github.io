@@ -12,6 +12,7 @@ const GUNLER = [
   { value: '13 Şubat 2027 Cumartesi', label: '13 Şubat Cumartesi' },
   { value: '14 Şubat 2027 Pazar', label: '14 Şubat Pazar' },
 ];
+const SAATLER = ['10:00', '13:00', '16:00'];
 ---
 
 <Base
@@ -108,6 +109,20 @@ const GUNLER = [
           </div>
         </fieldset>
 
+        <fieldset>
+          <legend class="text-sm font-semibold mb-3">Tercih edilen sınav saati</legend>
+          <div class="grid grid-cols-3 gap-3">
+            {SAATLER.map((s) => (
+              <label class="cursor-pointer">
+                <input type="radio" name="saat" value={s} required class="peer sr-only" />
+                <span class="block text-center rounded-xl border border-border bg-white py-3 font-bold peer-checked:bg-accent peer-checked:text-white peer-checked:border-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition-colors">
+                  {s}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <div class="border-t border-border pt-6">
           <details class="mb-4 rounded-xl border border-border bg-white p-4">
             <summary class="cursor-pointer text-sm font-semibold">
@@ -120,7 +135,7 @@ const GUNLER = [
               </p>
               <p>
                 <strong class="text-ink">İşlenen veriler:</strong> Öğrencinin adı soyadı, okulu ve sınıfı;
-                velinin adı soyadı ve cep telefonu numarası; tercih edilen sınav günü; başvuru zamanı.
+                velinin adı soyadı ve cep telefonu numarası; tercih edilen sınav günü ve saati; başvuru zamanı.
               </p>
               <p>
                 <strong class="text-ink">İşleme amacı:</strong> 13-14 Şubat 2027 tarihli bursluluk sınavına
@@ -175,7 +190,7 @@ const GUNLER = [
         <p class="text-4xl mb-4">🎉</p>
         <h2 class="text-2xl font-black mb-2">Başvurunuz alındı!</h2>
         <p class="text-muted"><span id="tamam-ogrenci" class="font-semibold text-ink"></span> için
-          bursluluk sınavı başvurusu kaydedildi. Sınav saati için sizi arayacağız.</p>
+          bursluluk sınavı başvurusu kaydedildi. Sınav günü ve saatini teyit etmek için sizi arayacağız.</p>
         <button id="yeni-basvuru" type="button" class="mt-6 text-sm font-semibold text-accent hover:text-accent-hover">
           Başka bir öğrenci için başvur →
         </button>
@@ -206,6 +221,7 @@ const GUNLER = [
       telefon: String(fd.get('telefon') || '').trim(),
       sinif: fd.get('sinif'),
       gun: fd.get('gun'),
+      saat: fd.get('saat'),
       kvkk: fd.get('kvkk') === 'on',
     };
     const tel = payload.telefon.replace(/\D/g, '').replace(/^(90|0)(?=5\d{9}$)/, '');
@@ -214,6 +230,7 @@ const GUNLER = [
     if (payload.okul.length < 2) return showError('Öğrencinin okulunu yazın.');
     if (!payload.sinif) return showError('Öğrencinin sınıfını seçin.');
     if (!payload.gun) return showError('Tercih ettiğiniz sınav gününü seçin.');
+    if (!payload.saat) return showError('Tercih ettiğiniz sınav saatini seçin.');
     if (!/^5\d{9}$/.test(tel)) return showError('Geçerli bir cep telefonu numarası girin (05XX XXX XX XX).');
     if (!payload.kvkk) return showError('Başvuru için KVKK aydınlatma metnini onaylamanız gerekir.');
 
