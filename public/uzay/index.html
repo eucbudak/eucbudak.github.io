@@ -181,7 +181,11 @@ h1 span{color:var(--sun)}
   .prizes svg,.prizes img{width:52px;height:52px;display:block;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
   .steps{margin:8px 0 0;padding-left:22px}
   .event{display:grid;text-align:center;margin:0 0 14px;padding:14px;border-radius:20px;background:var(--vio);box-shadow:0 6px 0 #3b2596}
-  .event span{font-weight:700;font-size:15px}.event b{font-size:clamp(22px,6.5vw,30px);line-height:1.15;color:#fff;text-wrap:balance}
+  .event span{font-weight:700;font-size:15px}
+  .wa{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:20px;background:#1faa59;color:#fff;text-decoration:none;box-shadow:0 6px 0 #127a3e}
+  .wa:active{transform:translateY(3px);box-shadow:0 3px 0 #127a3e}
+  .wa svg{flex:none;width:42px;height:42px}
+  .wa b{display:block;font-size:20px;line-height:1.15}.wa small{display:block;font-size:15px;font-weight:600;opacity:.95}.event b{font-size:clamp(22px,6.5vw,30px);line-height:1.15;color:#fff;text-wrap:balance}
   </style>
   <section class="scr" id="s-win">
     <h1 style="font-size:38px;text-align:center;margin-top:4px">Görev <span>tamam!</span> 🚀</h1>
@@ -192,15 +196,20 @@ h1 span{color:var(--sun)}
       <hr>
       <div class="meta" id="meta"></div>
     </div>
-    <div class="event"><span>🎁 Hediye günü</span><b id="evWhen"></b><span id="evWhere"></span></div>
+    <div class="event"><span>🎁 Hediye günleri</span><b id="evWhen"></b><span id="evWhere"></span></div>
+    <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5 1-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.8 14.8 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>
+      <span><b>Velinle WhatsApp'tan gönder</b><small>Velin kodu bize göndersin: <u>+1 sürpriz hediye</u> kazan!</small></span>
+    </a>
     <div class="card">
       <strong>Şimdi ne yapacaksın?</strong>
       <ol class="steps">
         <li>Bu ekranın <b>ekran görüntüsünü al</b> ya da kodu bir kâğıda yaz.</li>
+        <li>Yukarıdaki yeşil düğmeyle kodunu <b>velinin telefonundan</b> bize gönder.</li>
         <li id="whereLi"></li>
-        <li>Kodunu görevliye göster, <b>kodunun hediyesini öğren!</b></li>
+        <li><b>Velinle birlikte gel!</b> Hediyen veline teslim edilir.</li>
       </ol>
-      <strong style="display:block;margin-top:12px">Kodunda hangisi saklı? 🎁</strong>
+      <strong style="display:block;margin-top:12px">Kodunda hangisi saklı? Gelince öğren! 🎁</strong>
       <ul class="prizes" id="prizes"></ul>
     </div>
     <p class="note"><button class="ghost" id="playMore">Eğlence için tekrar oyna</button></p>
@@ -213,7 +222,9 @@ h1 span{color:var(--sun)}
 const CONFIG = {
   hedef: 8,               // kazanmak için gereken doğru sayısı
   can: 5,                 // can sayısı
-  cekilis: "26 Aralık Cumartesi, saat 15.00",   // hediye günü
+  gunler: ["26 Aralık Cumartesi", "27 Aralık Pazar"],   // hediye günleri
+  saat: "15.00",
+  whatsapp: "905321314409",   // velinin kodu göndereceği KNT WhatsApp hattı
   adres: "KNT Akademi",
   hediyeler: [            // foto: ileride gerçek ürün fotoğrafı (data:image/... ya da dosya adı) eklenebilir
     { ad: "Serve kalem", ikon: "kalem", foto: "" },
@@ -350,7 +361,7 @@ paintPrizes("prizes0");
 function paintSaved() { $("savedBox").classList.toggle("on", !!store.get("knt_kod")); }
 paintSaved();
 $("showSaved").onclick = () => showWin(store.get("knt_kod"));
-$("endNote").innerHTML = `🎁 Hediye günü: <b>${CONFIG.cekilis}</b> · ${CONFIG.adres}`;
+$("endNote").innerHTML = `🎁 Hediye günleri: <b>${CONFIG.gunler.join(" ve ")}</b>, saat ${CONFIG.saat} · ${CONFIG.adres}`;
 
 /* ===== Oyun motoru ===== */
 const cv = $("cv"), cx = cv.getContext("2d"), cab = $("cab");
@@ -486,11 +497,14 @@ function showWin(s) {
   if (!s) return;
   $("code").textContent = s.code;
   $("meta").textContent = `${s.grade}. sınıf görevi · ${s.t}`;
-  $("whereLi").innerHTML = `<b>${CONFIG.cekilis}</b>'te <b>${CONFIG.adres}</b>'de ol!`;
-  $("evWhen").textContent = CONFIG.cekilis; $("evWhere").textContent = CONFIG.adres;
+  $("whereLi").innerHTML = `${CONFIG.gunler.map(g => `<b>${g}</b>`).join(" ya da ")}, saat <b>${CONFIG.saat}</b>'te <b>${CONFIG.adres}</b>'ye gel. Hediyeni orada öğren!`;
+  const msg = `Merhaba, çocuğum KNT Uzay Görevi'ni tamamladı. Hediye kodu: ${s.code} (${s.grade}. sınıf). Hediye günü için bilgi almak istiyorum.`;
+  $("waBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  $("evWhen").innerHTML = CONFIG.gunler.join("<br>"); $("evWhere").textContent = `Saat ${CONFIG.saat} · ${CONFIG.adres}`;
   paintPrizes("prizes");
   show("s-win");
 }
+$("waBtn").addEventListener("click", () => report("wa"));
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("code").textContent); $("copy").textContent = "Kopyalandı ✓"; } catch (e) { $("copy").textContent = "Ekran görüntüsü al"; } };
 $("startBtn").onclick = () => { beep(440, .05); document.fonts.load('800 20px "Baloo 2"').finally(newGame); };
 $("again").onclick = newGame;

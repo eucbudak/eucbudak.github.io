@@ -28,7 +28,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;
   <p class="mute">kntakademi.com/uzay'da kaç oyun oynandığını ve kaç kod üretildiğini gösterir. Bu sayfada yalnızca sayılar var, kişisel bilgi yok.</p>
   <div class="big"><div>Oyun başlatma<b id="to">–</b></div><div>Üretilen kod<b id="tk">–</b></div></div>
   <div class="card">
-    <table><thead><tr><th>Sınıf</th><th class="n">Oyun</th><th class="n">Kod</th><th class="n">Kazanma</th></tr></thead><tbody id="live"><tr><td colspan="4">Yükleniyor…</td></tr></tbody></table>
+    <table><thead><tr><th>Sınıf</th><th class="n">Oyun</th><th class="n">Kod</th><th class="n">WhatsApp</th><th class="n">Kazanma</th></tr></thead><tbody id="live"><tr><td colspan="5">Yükleniyor…</td></tr></tbody></table>
     <button id="yenile">Yenile</button> <span class="mute" id="t"></span>
   </div>
 </div>
@@ -41,10 +41,10 @@ async function sayi(key) {
 }
 async function live() {
   $("t").textContent = "Güncelleniyor…";
-  const rows = await Promise.all([4, 5, 6, 7].map(async g => [g, await sayi("oyun-" + g), await sayi("kod-" + g)]));
+  const rows = await Promise.all([4, 5, 6, 7].map(async g => [g, await sayi("oyun-" + g), await sayi("kod-" + g), await sayi("wa-" + g)]));
   if (rows.some(r => r[1] === null || r[2] === null)) { $("t").textContent = "Sayım servisine ulaşılamadı."; return; }
   let to = 0, tk = 0;
-  $("live").innerHTML = rows.map(([g, o, k]) => { to += o; tk += k; return `<tr><td>${g}. sınıf</td><td class="n">${o}</td><td class="n">${k}</td><td class="n">${o ? Math.round(k / o * 100) + "%" : "–"}</td></tr>`; }).join("");
+  $("live").innerHTML = rows.map(([g, o, k, w]) => { to += o; tk += k; return `<tr><td>${g}. sınıf</td><td class="n">${o}</td><td class="n">${k}</td><td class="n">${w ?? 0}</td><td class="n">${o ? Math.round(k / o * 100) + "%" : "–"}</td></tr>`; }).join("");
   $("to").textContent = to; $("tk").textContent = tk;
   $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
 }
