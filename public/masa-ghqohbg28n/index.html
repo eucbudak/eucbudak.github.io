@@ -4,171 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>KNT Uzay Görevi — Hediye masası</title>
+<title>Uzay Görevi — Canlı sayım</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ff;--ink:#1d1450;--mute:#5b4fa0;--sun:#ffc83d;--vio:#5b3fd6;--ok:#0f9d6b;--bad:#d6324a}
-*{box-sizing:border-box;min-width:0}
+:root{--bg:#f6f3ff;--ink:#1d1450;--mute:#5b4fa0;--vio:#5b3fd6}
+*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:0 0 10px}
-.mute{color:var(--mute);margin:0 0 18px}
-.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 0 #ddd6ff;margin-bottom:18px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input{font:inherit;font-size:20px;padding:10px 14px;border:2px solid #cfc6ff;border-radius:12px;flex:1 1 220px;min-height:52px}
-input#code{text-transform:uppercase;letter-spacing:2px;font-weight:800}
-input:focus{outline:3px solid var(--vio);outline-offset:1px}
-button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:52px;padding:8px 20px;background:var(--vio);color:#fff;cursor:pointer}
-button.alt{background:#ece8ff;color:var(--ink)}button.sun{background:var(--sun);color:#2b1a00}
-.res{margin-top:14px;padding:14px;border-radius:12px;font-weight:700;display:none}
-.res.on{display:block}.res.ok{background:#e1f7ee;color:var(--ok)}.res.bad{background:#fde7ea;color:var(--bad)}.res.used{background:#fff4d6;color:#8a5a00}
-.reveal{display:none;margin-top:14px;text-align:center;padding:26px 16px;border-radius:18px;background:var(--sun);color:#2b1a00}
-.reveal.on{display:block}
-.reveal .p{font-size:clamp(34px,8vw,60px);font-weight:800;line-height:1.1}
-.reveal small{display:block;font-size:18px;font-weight:600;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #eee}
-th{color:var(--mute);font-weight:700}
-td.n{text-align:right;white-space:nowrap}
-.stock input{font-size:18px;min-height:44px;width:90px;flex:none;text-align:right;padding:6px 10px}
-.stock input.name{width:auto;flex:1 1 160px;text-align:left}
-.stock .row{align-items:center;margin-bottom:8px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px}.mute{color:var(--mute);margin:0 0 16px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 0 #ddd6ff}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #eee}th{color:var(--mute);font-weight:700}
+.n{text-align:right;white-space:nowrap}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.big div{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 0 #ddd6ff}
+.big b{display:block;font-size:40px;line-height:1.1}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:6px 18px;background:#ece8ff;color:var(--ink);cursor:pointer;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Uzay Görevi · Hediye masası</h1>
-  <p class="mute">Bu sayfayı yalnızca dershane bilgisayarında açın. Kayıtlar bu bilgisayarın tarayıcısında tutulur, her akşam “CSV indir” ile yedek alın. Her kodun hediyesi, kod ilk kez burada açıldığında elinizdeki stoktan rastgele belirlenir. Hediyesi belli olan kod bir daha açıldığında hep aynı hediye görünür.</p>
-
+  <h1>Uzay Görevi · Canlı sayım</h1>
+  <p class="mute">kntakademi.com/uzay'da kaç oyun oynandığını ve kaç kod üretildiğini gösterir. Bu sayfada yalnızca sayılar var, kişisel bilgi yok.</p>
+  <div class="big"><div>Oyun başlatma<b id="to">–</b></div><div>Üretilen kod<b id="tk">–</b></div></div>
   <div class="card">
-    <h2>1 · Kodu gir, hediyeyi aç</h2>
-    <form id="f" class="row">
-      <input id="code" placeholder="KNT-XXXX-XXXX" autocomplete="off" required>
-      <button>Kontrol et</button>
-    </form>
-    <div class="res" id="res"></div>
-    <form id="reg" class="row" style="display:none;margin-top:12px">
-      <input id="ad" placeholder="Öğrencinin adı soyadı" required>
-      <input id="tel" placeholder="Veli telefonu (isteğe bağlı)">
-      <button class="sun">🎁 Hediyeyi aç</button>
-    </form>
-    <div class="reveal" id="rev"><div class="p" id="revP"></div><small id="revS"></small></div>
-  </div>
-
-  <div class="card">
-    <h2>Oyun sayımı (canlı)</h2>
-    <p class="mute" style="margin-bottom:10px">kntakademi.com/uzay'da kaç kez oyun başlatıldığı, kaç kod üretildiği ve kaçının dershaneye getirildiği.</p>
-    <div style="overflow-x:auto"><table><thead><tr><th>Sınıf</th><th class="n">Oyun başlatma</th><th class="n">Üretilen kod</th><th class="n">Getirilen kod</th><th class="n">Gelme oranı</th></tr></thead><tbody id="live"><tr><td colspan="5">Yükleniyor…</td></tr></tbody></table></div>
-    <p class="row" style="margin:10px 0 0;align-items:center"><button class="alt" id="yenile" style="min-height:40px">Yenile</button><span class="mute" id="liveT" style="margin:0"></span></p>
-  </div>
-
-  <div class="card stock">
-    <h2>2 · Hediye stoğu</h2>
-    <p class="mute" style="margin-bottom:12px">Elinizdeki adetleri girin. Büyük hediyeye 1–3 yazın, küçük hediyeye bolca yazın. Tüm stok bitince sayfa “Çeşitli hediyeler (yedek)” verir.</p>
-    <div id="stockRows"></div>
-    <div class="row"><button class="alt" id="addP" style="min-height:44px">+ Hediye ekle</button><button id="saveS" style="min-height:44px">Stoğu kaydet</button></div>
-    <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Hediye</th><th class="n">Toplam</th><th class="n">Verilen</th><th class="n">Kalan</th></tr></thead><tbody id="sum"></tbody></table></div>
-  </div>
-
-  <div class="card">
-    <h2>Kayıtlar</h2>
-    <div style="overflow-x:auto;margin-bottom:14px"><table><thead><tr><th>Sınıf</th><th class="n">Getirilen kod</th><th class="n">Oran</th></tr></thead><tbody id="bySinif"></tbody></table></div>
-    <div class="row" style="margin-bottom:10px"><button class="alt" id="csv">CSV indir</button><button class="alt" id="copyCsv">CSV kopyala</button></div>
-    <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Kod</th><th>Ad soyad</th><th>Sınıf</th><th>Telefon</th><th>Hediye</th><th>Tarih</th></tr></thead><tbody id="tb"></tbody></table></div>
-    <p class="mute" style="margin-top:12px"><button class="alt" id="clear" style="min-height:40px">Tüm kayıtları sil</button></p>
+    <table><thead><tr><th>Sınıf</th><th class="n">Oyun</th><th class="n">Kod</th><th class="n">Kazanma</th></tr></thead><tbody id="live"><tr><td colspan="4">Yükleniyor…</td></tr></tbody></table>
+    <button id="yenile">Yenile</button> <span class="mute" id="t"></span>
   </div>
 </div>
-
 <script>
 {
-const TUZ = "KNT-2027-uzay"; // index.html içindeki CONFIG.tuz ile AYNI olmalı
-const SAYAC = "kntakademi.com-uzay"; // index.html içindeki CONFIG.sayac ile AYNI olmalı
-const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const KEY = "knt_uzay_kayitlar", SKEY = "knt_uzay_stok";
-const DEF_STOK = [{ ad: "✏️ Serve kalem", adet: 60 }, { ad: "🏎️ Hot Wheels araba", adet: 20 }, { ad: "🫧 Pop it", adet: 30 }, { ad: "🧭 Ücretsiz mizaç testi", adet: 15 }, { ad: "🎓 Ücretsiz özel ders", adet: 5 }, { ad: "🎁 Çeşitli hediyeler", adet: 50 }];
-const YEDEK = "🎁 Çeşitli hediyeler (yedek)";
+const SAYAC = "kntakademi.com-uzay"; // oyundaki CONFIG.sayac ile AYNI olmalı
 const $ = id => document.getElementById(id);
-const fnv = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
-const check = body => { let h = fnv(body + "|" + TUZ), o = ""; for (let i = 0; i < 3; i++) { o += ALF[h % 32]; h = Math.floor(h / 32); } return o; };
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-let list = get(KEY, []), stok = get(SKEY, DEF_STOK), current = null;
-
-const given = ad => list.filter(x => x.hediye === ad).length;
-const kalan = p => Math.max(0, (+p.adet || 0) - given(p.ad));
-function draw() {
-  const pool = stok.map(p => ({ ad: p.ad, n: kalan(p) })).filter(p => p.n > 0);
-  const total = pool.reduce((a, p) => a + p.n, 0);
-  if (!total) return YEDEK;
-  const r = new Uint32Array(1); crypto.getRandomValues(r); let k = r[0] % total;
-  for (const p of pool) { if (k < p.n) return p.ad; k -= p.n; }
-  return YEDEK;
-}
-
-function validate(raw) {
-  let s = raw.toLocaleUpperCase("en").replace(/[\s\-]/g, ""); if (s.startsWith("KNT")) s = s.slice(3);
-  if (s.length !== 8) return { ok: false, msg: "Kod 8 karakter olmalı (KNT- sonrası)." };
-  if ([...s].some(c => !ALF.includes(c))) return { ok: false, msg: "Kodda geçersiz harf var. (0, O, 1, I harfleri kodda bulunmaz.)" };
-  const g = +s[0]; if (g < 4 || g > 7) return { ok: false, msg: "Geçersiz kod." };
-  if (check(s.slice(0, 5)) !== s.slice(5)) return { ok: false, msg: "Kod geçersiz, oyundan alınmış bir kod değil." };
-  return { ok: true, code: "KNT-" + s.slice(0, 4) + "-" + s.slice(4), grade: g };
-}
-const res = (cls, html) => { const r = $("res"); r.className = "res on " + cls; r.innerHTML = html; };
-
-$("f").onsubmit = e => {
-  e.preventDefault(); $("reg").style.display = "none"; $("rev").className = "reveal"; current = null;
-  const v = validate($("code").value);
-  if (!v.ok) return res("bad", "✗ " + esc(v.msg));
-  const used = list.find(x => x.code === v.code);
-  if (used) return res("used", `⚠ Bu kodun hediyesi daha önce açıldı: <b>${esc(used.hediye)}</b> · ${esc(used.ad)} · ${esc(used.tarih)}`);
-  current = v; res("ok", `✓ GEÇERLİ kod · ${v.grade}. sınıf görevi`);
-  $("reg").style.display = "flex"; $("ad").focus();
-};
-$("reg").onsubmit = e => {
-  e.preventDefault(); if (!current) return;
-  const prize = draw(), ad = $("ad").value.trim();
-  list.push({ code: current.code, ad, sinif: current.grade, tel: $("tel").value.trim(), hediye: prize, tarih: new Date().toLocaleString("tr-TR") });
-  put(KEY, list); $("reg").reset(); $("reg").style.display = "none"; $("res").className = "res";
-  const box = $("rev"), names = stok.map(p => p.ad); box.className = "reveal on"; $("revS").textContent = "";
-  let n = 0; const spin = setInterval(() => { $("revP").textContent = names[n % names.length]; if (++n > 22) {
-    clearInterval(spin); $("revP").textContent = prize; $("revS").textContent = `${ad} · ${current.code}`; current = null; render(); $("code").value = ""; $("code").focus();
-  } }, 80);
-};
-
-function stockRows() {
-  $("stockRows").innerHTML = stok.map((p, i) => `<div class="row"><input class="name" data-i="${i}" data-k="ad" value="${esc(p.ad)}"><input type="number" min="0" data-i="${i}" data-k="adet" value="${esc(p.adet)}"><button class="alt" data-del="${i}" style="min-height:44px">Sil</button></div>`).join("");
-}
-$("stockRows").oninput = e => { const t = e.target; if (t.dataset.i !== undefined) stok[+t.dataset.i][t.dataset.k] = t.dataset.k === "adet" ? Math.max(0, +t.value || 0) : t.value; };
-$("stockRows").onclick = e => { const d = e.target.dataset.del; if (d !== undefined) { stok.splice(+d, 1); stockRows(); } };
-$("addP").onclick = () => { stok.push({ ad: "Yeni hediye", adet: 0 }); stockRows(); };
-$("saveS").onclick = () => { stok = stok.filter(p => p.ad.trim()); put(SKEY, stok); stockRows(); render(); $("saveS").textContent = "Kaydedildi ✓"; setTimeout(() => $("saveS").textContent = "Stoğu kaydet", 1500); };
-
-function render() {
-  $("sum").innerHTML = stok.map(p => `<tr><td>${esc(p.ad)}</td><td class="n">${+p.adet || 0}</td><td class="n">${given(p.ad)}</td><td class="n"><b>${kalan(p)}</b></td></tr>`).join("") + `<tr><td>${YEDEK}</td><td class="n">–</td><td class="n">${given(YEDEK)}</td><td class="n">–</td></tr>`;
-  const tot = list.length;
-  $("bySinif").innerHTML = [4, 5, 6, 7].map(g => { const n = list.filter(x => +x.sinif === g).length; return `<tr><td>${g}. sınıf</td><td class="n">${n}</td><td class="n">${tot ? Math.round(n / tot * 100) : 0}%</td></tr>`; }).join("") + `<tr><td><b>Toplam</b></td><td class="n"><b>${tot}</b></td><td class="n"></td></tr>`;
-  $("tb").innerHTML = list.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.code)}</b></td><td>${esc(x.ad)}</td><td>${esc(x.sinif)}</td><td>${esc(x.tel)}</td><td>${esc(x.hediye)}</td><td>${esc(x.tarih)}</td></tr>`).join("") || `<tr><td colspan="7">Henüz kayıt yok.</td></tr>`;
-}
-const toCsv = () => "Kod;Ad soyad;Sınıf;Telefon;Hediye;Tarih\n" + list.map(x => [x.code, x.ad, x.sinif, x.tel, x.hediye, x.tarih].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-$("csv").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + toCsv()], { type: "text/csv" })); a.download = "uzay-gorevi-hediyeler.csv"; a.click(); };
-$("copyCsv").onclick = async () => { try { await navigator.clipboard.writeText(toCsv()); $("copyCsv").textContent = "Kopyalandı ✓"; } catch (e) { $("copyCsv").textContent = "Kopyalanamadı"; } };
-$("clear").onclick = () => { if (confirm("Tüm kayıtlar silinsin mi? Önce CSV indirdiğinizden emin olun.")) { list = []; put(KEY, list); render(); } };
 async function sayi(key) {
   try { const r = await fetch(`https://abacus.jasoncameron.dev/get/${SAYAC}/${key}`); if (r.status === 404) return 0; if (!r.ok) return null; return (await r.json()).value ?? 0; } catch (e) { return null; }
 }
 async function live() {
-  $("liveT").textContent = "Güncelleniyor…";
-  const G = [4, 5, 6, 7], rows = await Promise.all(G.map(async g => [g, await sayi("oyun-" + g), await sayi("kod-" + g)]));
-  if (rows.some(r => r[1] === null || r[2] === null)) { $("liveT").textContent = "Sayım servisine ulaşılamadı (internet bağlantısını kontrol edin)."; return; }
-  let to = 0, tk = 0, tg = 0;
-  $("live").innerHTML = rows.map(([g, o, kd]) => { const gel = list.filter(x => +x.sinif === g).length; to += o; tk += kd; tg += gel;
-    return `<tr><td>${g}. sınıf</td><td class="n">${o}</td><td class="n">${kd}</td><td class="n">${gel}</td><td class="n">${kd ? Math.round(gel / kd * 100) + "%" : "–"}</td></tr>`; }).join("")
-    + `<tr><td><b>Toplam</b></td><td class="n"><b>${to}</b></td><td class="n"><b>${tk}</b></td><td class="n"><b>${tg}</b></td><td class="n"><b>${tk ? Math.round(tg / tk * 100) + "%" : "–"}</b></td></tr>`;
-  $("liveT").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
+  $("t").textContent = "Güncelleniyor…";
+  const rows = await Promise.all([4, 5, 6, 7].map(async g => [g, await sayi("oyun-" + g), await sayi("kod-" + g)]));
+  if (rows.some(r => r[1] === null || r[2] === null)) { $("t").textContent = "Sayım servisine ulaşılamadı."; return; }
+  let to = 0, tk = 0;
+  $("live").innerHTML = rows.map(([g, o, k]) => { to += o; tk += k; return `<tr><td>${g}. sınıf</td><td class="n">${o}</td><td class="n">${k}</td><td class="n">${o ? Math.round(k / o * 100) + "%" : "–"}</td></tr>`; }).join("");
+  $("to").textContent = to; $("tk").textContent = tk;
+  $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
 }
-$("yenile").onclick = live;
-stockRows(); render(); live(); setInterval(live, 60000);
+$("yenile").onclick = live; live(); setInterval(live, 60000);
 }
 </script>
 </body>
