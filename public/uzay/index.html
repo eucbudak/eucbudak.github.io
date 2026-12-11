@@ -224,7 +224,7 @@ const CONFIG = {
     { ad: "Çeşitli hediyeler", ikon: "hediye", foto: "" }
   ],
   tuz: "KNT-2027-uzay",   // kontrol.html ile AYNI olmalı
-  kayitAdresi: ""         // Google E-Tablo kayıt adresi (Apps Script /exec). Boşsa sayım gönderilmez.
+  sayac: "kntakademi.com-uzay"  // sayım adı (kontrol.html ile AYNI olmalı). Boş bırakılırsa sayım yapılmaz.
 };
 const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -238,10 +238,10 @@ function makeCode(g) {
   return "KNT-" + full.slice(0, 4) + "-" + full.slice(4);
 }
 
-/* ===== Sayım: oyun ve kod olaylarını Google E-Tablo'ya gönder (kişisel veri yok) ===== */
-function report(olay, kod) {
-  if (!CONFIG.kayitAdresi) return;
-  try { fetch(CONFIG.kayitAdresi, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ olay, sinif: grade, kod: kod || "" }) }).catch(() => {}); } catch (e) {}
+/* ===== Sayım: yalnızca "kaç oyun / kaç kod, hangi sınıf" sayılır, kişisel veri yok ===== */
+function report(olay) {
+  if (!CONFIG.sayac || !grade) return;
+  try { fetch(`https://abacus.jasoncameron.dev/hit/${CONFIG.sayac}/${olay}-${grade}`).catch(() => {}); } catch (e) {}
 }
 
 /* ===== Yardımcılar ===== */
@@ -479,7 +479,7 @@ function lose() {
 function win() {
   sfx.win();
   let saved = store.get("knt_kod");
-  if (!saved) { saved = { code: makeCode(grade), grade, t: new Date().toLocaleDateString("tr-TR") }; store.set("knt_kod", saved); report("kod", saved.code); }
+  if (!saved) { saved = { code: makeCode(grade), grade, t: new Date().toLocaleDateString("tr-TR") }; store.set("knt_kod", saved); report("kod"); }
   showWin(saved); paintSaved();
 }
 function showWin(s) {
