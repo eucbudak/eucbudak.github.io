@@ -236,8 +236,8 @@ const CONFIG = {
     { ad: "Ücretsiz özel ders", ikon: "ders", foto: "" },
     { ad: "Çeşitli hediyeler", ikon: "hediye", foto: "" }
   ],
-  tuz: "KNT-2027-uzay",   // kontrol.html ile AYNI olmalı
-  sayac: "kntakademi.com-uzay"  // sayım adı (kontrol.html ile AYNI olmalı). Boş bırakılırsa sayım yapılmaz.
+  tuz: "KNT-2027-uzay-canli",   // kontrol.html ile AYNI olmalı
+  sayac: "kntakademi.com-uzay-canli"  // sayım adı (kontrol.html ile AYNI olmalı). Boş bırakılırsa sayım yapılmaz.
 };
 const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -434,9 +434,9 @@ function paintPrizes(id) {
   $(id).innerHTML = CONFIG.hediyeler.map(h => `<li>${h.foto ? `<img src="${h.foto}" alt="">` : `<svg aria-hidden="true"><use href="#i-${h.ikon}"/></svg>`}<span>${h.ad}</span></li>`).join("");
 }
 paintPrizes("prizes0");
-function paintSaved() { $("savedBox").classList.toggle("on", !!store.get("knt_kod")); }
+function paintSaved() { $("savedBox").classList.toggle("on", !!store.get("knt_kod_canli")); }
 paintSaved();
-$("showSaved").onclick = () => showWin(store.get("knt_kod"));
+$("showSaved").onclick = () => showWin(store.get("knt_kod_canli"));
 $("endNote").innerHTML = `🎁 Hediye günleri: <b>${CONFIG.gunler.join(" ve ")}</b>, saat ${CONFIG.saat} · ${CONFIG.adres}`;
 
 /* ===== Oyun motoru ===== */
@@ -604,8 +604,8 @@ function lose() {
 }
 function win() {
   sfx.win();
-  let saved = store.get("knt_kod");
-  if (!saved) { saved = { code: makeCode(grade), grade, t: new Date().toLocaleDateString("tr-TR") }; store.set("knt_kod", saved); report("kod"); }
+  let saved = store.get("knt_kod_canli");
+  if (!saved) { saved = { code: makeCode(grade), grade, t: new Date().toLocaleDateString("tr-TR") }; store.set("knt_kod_canli", saved); report("kod"); }
   showWin(saved); paintSaved();
 }
 function showWin(s) {

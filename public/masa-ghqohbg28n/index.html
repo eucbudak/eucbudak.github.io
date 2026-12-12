@@ -90,8 +90,8 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{col
 </div>
 <script>
 {
-const SAYAC = "kntakademi.com-uzay";      // oyundaki CONFIG.sayac ile AYNI
-const TUZ = "KNT-2027-uzay";              // oyundaki CONFIG.tuz ile AYNI
+const SAYAC = "kntakademi.com-uzay-canli";      // oyundaki CONFIG.sayac ile AYNI
+const TUZ = "KNT-2027-uzay-canli";              // oyundaki CONFIG.tuz ile AYNI
 const API = "https://abacus.jasoncameron.dev";
 const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const HEDIYE = ["✏️ Serve kalem", "🏎️ Hot Wheels araba", "🫧 Pop it", "🧭 Ücretsiz mizaç testi", "🎓 Ücretsiz özel ders", "🎁 Çeşitli hediyeler"];
@@ -102,7 +102,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ad = i => i === YEDEK ? YEDEK_AD : (HEDIYE[i] || "?");
 const KEY = (location.hash || "").slice(1).replace(/[^a-z0-9]/gi, "").toLowerCase();
-const NS = "knt-masa-" + KEY;
+const NS = "knt-masa-canli-" + KEY;
 const DESK = KEY.length >= 10;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -151,10 +151,10 @@ const res = (cls, html) => { $("res").className = "res on " + cls; $("res").inne
 
 let stok = DEF.slice(), verilen = {}, gel = {}, oyun = {}, kod = {}, waG = {}, current = null, ilk = true;
 /* son bilinen sayılar: sayfa açılır açılmaz gösterilir, arkada güncellenir */
-const CK = "knt_sayim_" + (DESK ? KEY : "genel");
+const CK = "knt_sayim_canli_" + (DESK ? KEY : "genel");
 try { const c = JSON.parse(localStorage.getItem(CK)); if (c) { ({ oyun, kod, waG, gel, verilen } = c); if (c.stok) stok = c.stok; ilk = false; $("t").textContent = "Son bilinen: " + c.t + " · güncelleniyor…"; } } catch (e) {}
 const saveCache = () => { try { localStorage.setItem(CK, JSON.stringify({ oyun, kod, waG, gel, verilen, stok, t: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) })); } catch (e) {} };
-const LS = "knt_masa_" + KEY;
+const LS = "knt_masa_canli_" + KEY;
 let yerel = []; try { yerel = JSON.parse(localStorage.getItem(LS)) || []; } catch (e) {}
 const saveYerel = () => { try { localStorage.setItem(LS, JSON.stringify(yerel)); } catch (e) {} };
 const kalan = i => Math.max(0, (stok[i] || 0) - (verilen[i] || 0));
