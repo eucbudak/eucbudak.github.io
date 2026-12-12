@@ -70,7 +70,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{col
   <div class="card">
     <h2>Sayım</h2>
     <div class="big"><div>Üretilen kod<b id="bk">–</b></div><div>Getirilen kod<b id="bg">–</b></div><div>Gelme oranı<b id="bo">–</b></div></div>
-    <div class="scroll"><table><thead><tr><th>Sınıf</th><th class="n">Oyun</th><th class="n">Üretilen kod</th><th class="n">WhatsApp</th><th class="n">Getirilen</th><th class="n">Velisiyle</th></tr></thead><tbody id="live"><tr><td colspan="6">Yükleniyor…</td></tr></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Sınıf</th><th class="n">Oyun</th><th class="n">Üretilen kod</th><th class="n">WhatsApp</th><th class="n">Getirilen</th></tr></thead><tbody id="live"><tr><td colspan="5">Yükleniyor…</td></tr></tbody></table></div>
     <p class="row" style="margin:10px 0 0"><button class="alt" id="yenile" style="min-height:40px">Yenile</button><span class="mute" id="t" style="margin:0"></span></p>
   </div>
 
@@ -83,9 +83,10 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{col
       <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Hediye</th><th class="n">Toplam</th><th class="n">Verilen</th><th class="n">Kalan</th></tr></thead><tbody id="sum"></tbody></table></div>
     </div>
     <div class="card">
-      <h2>Açılan hediyeler</h2>
+      <h2>Bu cihazda açılan hediyeler</h2>
+      <p class="mute">Bir kodun hediyesi her cihazdan sorgulanabilir. Bu liste yalnızca bu cihazda açılanları gösterir.</p>
       <div class="row" style="margin-bottom:10px"><button class="alt" id="copy">Tabloyu kopyala (Excel'e yapıştırılır)</button></div>
-      <div class="scroll"><table><thead><tr><th>#</th><th>Kod</th><th>Sınıf</th><th>Hediye</th><th>Veli</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Saat</th><th>Kod</th><th>Sınıf</th><th>Hediye</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
   </div>
 </div>
@@ -98,25 +99,40 @@ const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const HEDIYE = ["✏️ Serve kalem", "🏎️ Hot Wheels araba", "🫧 Pop it", "🧭 Ücretsiz mizaç testi", "🎓 Ücretsiz özel ders", "🎁 Çeşitli hediyeler"];
 const DEF = [60, 20, 30, 15, 5, 50];
 const YEDEK = 7, YEDEK_AD = "🎁 Çeşitli hediyeler (yedek)";
+const G = [4, 5, 6, 7];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ad = i => i === YEDEK ? YEDEK_AD : (HEDIYE[i] || "?");
 const KEY = (location.hash || "").slice(1).replace(/[^a-z0-9]/gi, "").toLowerCase();
 const NS = "knt-masa-" + KEY;
+const DESK = KEY.length >= 10;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function api(path) {
-  const r = await fetch(API + path);
-  let body = null; try { body = await r.json(); } catch (e) {}
-  return { status: r.status, body };
+/* Servis sınırı: IP başına 10 sn'de 30 istek. Aynı ağda birkaç cihaz olabileceği için
+   bu sayfa saniyede en fazla 1 istek atar; masa işlemleri sıranın önüne geçer. */
+const q = []; let busy = false;
+function api(path, urgent) {
+  return new Promise((resolve, reject) => { (urgent ? q.unshift.bind(q) : q.push.bind(q))({ path, resolve, reject }); pump(); });
 }
-const val = async (ns, k) => { const r = await api(`/get/${ns}/${k}`); if (r.status === 404) return 0; if (r.status !== 200) throw new Error("ağ"); return r.body.value; };
-
-/* kod <-> sayı: 8 karakter, karakter başına 5 bit */
-const codeNum = c => [...c].reduce((n, ch) => n * 32 + ALF.indexOf(ch), 0);
-const numCode = n => { let s = ""; for (let i = 0; i < 8; i++) { s = ALF[n % 32] + s; n = Math.floor(n / 32); } return s; };
-const fmtCode = s => "KNT-" + s.slice(0, 4) + "-" + s.slice(4);
-const enc = (c, p, veli, wa) => codeNum(c) * 64 + p * 4 + (veli ? 2 : 0) + (wa ? 1 : 0);
-const dec = v => ({ c: numCode(Math.floor(v / 64)), p: Math.floor(v / 4) % 16, veli: Math.floor(v / 2) % 2 === 1, wa: v % 2 === 1 });
+async function pump() {
+  if (busy) return; busy = true;
+  while (q.length) {
+    const job = q.shift();
+    let out = null;
+    for (let t = 0; t < 3 && !out; t++) {
+      try {
+        const r = await fetch(API + job.path);
+        if (r.status === 429) { await sleep(11000); continue; }
+        let body = null; try { body = await r.json(); } catch (e) {}
+        out = { status: r.status, body };
+      } catch (e) { await sleep(2000); }
+    }
+    out ? job.resolve(out) : job.reject(new Error("ağ"));
+    await sleep(1000);
+  }
+  busy = false;
+}
+const val = async (ns, k, urgent) => { const r = await api(`/get/${ns}/${k}`, urgent); if (r.status === 404) return 0; if (r.status !== 200) throw new Error("ağ"); return r.body.value; };
 
 const fnv = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
 const check = body => { let h = fnv(body + "|" + TUZ), o = ""; for (let i = 0; i < 3; i++) { o += ALF[h % 32]; h = Math.floor(h / 32); } return o; };
@@ -128,75 +144,62 @@ function validate(raw) {
   if (check(s.slice(0, 5)) !== s.slice(5)) return { ok: false, msg: "Kod geçersiz, oyundan alınmış bir kod değil." };
   return { ok: true, c: s, grade: g };
 }
+const fmtCode = s => "KNT-" + s.slice(0, 4) + "-" + s.slice(4);
+/* kod anahtarının değeri: hediye*4 + veli*2 + whatsapp + 1 (0 olmasın diye) */
+const enc = (p, veli, wa) => p * 4 + (veli ? 2 : 0) + (wa ? 1 : 0) + 1;
+const dec = v => { v -= 1; return { p: Math.floor(v / 4), veli: Math.floor(v / 2) % 2 === 1, wa: v % 2 === 1 }; };
 const status = (t, cls) => { $("st").textContent = t; $("st").className = "status " + (cls || ""); };
 const res = (cls, html) => { $("res").className = "res on " + cls; $("res").innerHTML = html; };
 
-let recs = [], stok = DEF.slice(), current = null, sayimRows = null;
-const given = i => recs.filter(r => r.p === i).length;
-const kalan = i => Math.max(0, (stok[i] || 0) - given(i));
-
-/* ---- kayıtları ve stoğu yükle ---- */
-async function loadRecs() {
-  const n = await val(NS, "seq");
-  const known = new Set(recs.map(r => r.n)), todo = [];
-  for (let i = 1; i <= n; i++) if (!known.has(i)) todo.push(i);
-  for (let k = 0; k < todo.length; k += 10) {
-    const part = await Promise.all(todo.slice(k, k + 10).map(async i => { try { const v = await val(NS, "rec-" + i); return v ? { n: i, ...dec(v) } : null; } catch (e) { return null; } }));
-    recs.push(...part.filter(Boolean));
-  }
-  recs.sort((a, b) => a.n - b.n);
-}
-async function loadStok() {
-  const k = await val(NS, "stokver");
-  if (!k) return;
-  const v = await val(NS, "stokv-" + k);
-  if (v) stok = DEF.map((_, i) => Math.floor(v / 256 ** i) % 256);
-}
-async function sayim() {
-  const g = async k => { try { return await val(SAYAC, k); } catch (e) { return null; } };
-  sayimRows = await Promise.all([4, 5, 6, 7].map(async s => [s, await g("oyun-" + s), await g("kod-" + s), await g("wa-" + s)]));
-}
-
-/* ---- çizim ---- */
-function render() {
-  const rows = sayimRows || [4, 5, 6, 7].map(s => [s, null, null, null]);
-  let tk = 0, tg = 0;
-  $("live").innerHTML = rows.map(([s, o, k, w]) => {
-    const gel = recs.filter(r => +r.c[0] === s), gv = gel.filter(r => r.veli).length; tk += k || 0; tg += gel.length;
-    const f = x => x === null ? "–" : x;
-    return `<tr><td>${s}. sınıf</td><td class="n">${f(o)}</td><td class="n">${f(k)}</td><td class="n">${f(w)}</td><td class="n">${DESK ? gel.length : "–"}</td><td class="n">${DESK ? gv : "–"}</td></tr>`;
-  }).join("");
-  $("bk").textContent = sayimRows ? tk : "–"; $("bg").textContent = DESK ? tg : "–"; $("bo").textContent = DESK && tk ? Math.round(tg / tk * 100) + "%" : "–";
-  if (!DESK) return;
-  $("sum").innerHTML = HEDIYE.map((h, i) => `<tr><td>${h}</td><td class="n">${stok[i]}</td><td class="n">${given(i)}</td><td class="n"><b>${kalan(i)}</b></td></tr>`).join("") + `<tr><td>${YEDEK_AD}</td><td class="n">–</td><td class="n">${given(YEDEK)}</td><td class="n">–</td></tr>`;
-  $("tb").innerHTML = recs.slice().reverse().map(r => `<tr><td>${r.n}</td><td><b>${fmtCode(r.c)}</b></td><td>${r.c[0]}</td><td>${esc(ad(r.p))}</td><td>${r.veli ? "✓" : ""}</td><td>${r.wa ? "✓" : ""}</td></tr>`).join("") || `<tr><td colspan="6">Henüz hediye açılmadı.</td></tr>`;
-}
-function stokForm() { $("stk").innerHTML = HEDIYE.map((h, i) => `<label>${h}<input type="number" min="0" max="255" data-i="${i}" value="${stok[i]}"></label>`).join(""); }
+let stok = DEF.slice(), verilen = {}, gel = {}, oyun = {}, kod = {}, waG = {}, current = null, ilk = true;
+const LS = "knt_masa_" + KEY;
+let yerel = []; try { yerel = JSON.parse(localStorage.getItem(LS)) || []; } catch (e) {}
+const saveYerel = () => { try { localStorage.setItem(LS, JSON.stringify(yerel)); } catch (e) {} };
+const kalan = i => Math.max(0, (stok[i] || 0) - (verilen[i] || 0));
 
 async function refresh() {
   $("t").textContent = "Güncelleniyor…";
   try {
-    await sayim();
-    if (DESK) { await loadRecs(); if (!$("stk").contains(document.activeElement)) { await loadStok(); stokForm(); } }
-    render(); $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
-    if (DESK) status("✓ Bağlı · bütün cihazlarda aynı kayıtlar", "ok");
+    for (const g of G) { oyun[g] = await val(SAYAC, "oyun-" + g); kod[g] = await val(SAYAC, "kod-" + g); waG[g] = await val(SAYAC, "wa-" + g); }
+    if (DESK) {
+      for (const g of G) gel[g] = await val(NS, "gel-" + g);
+      for (const i of [0, 1, 2, 3, 4, 5, YEDEK]) verilen[i] = await val(NS, "ver-" + i);
+      if (!$("stk").contains(document.activeElement)) {
+        const k = await val(NS, "stokver");
+        if (k) { const v = await val(NS, "stokv-" + k); if (v) stok = DEF.map((_, i) => Math.floor(v / 256 ** i) % 256); }
+        stokForm();
+      }
+      status("✓ Bağlı · bütün cihazlarda aynı kayıtlar", "ok");
+    }
+    ilk = false; render(); $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
   } catch (e) { $("t").textContent = "Sunucuya ulaşılamadı, internet bağlantısını kontrol edin."; if (DESK) status("Bağlantı sorunu", "bad"); }
 }
 
-/* ---- masa işlemleri ---- */
+function render() {
+  const f = x => ilk || x === undefined ? "–" : x;
+  let tk = 0, tg = 0;
+  $("live").innerHTML = G.map(g => { tk += kod[g] || 0; tg += gel[g] || 0;
+    return `<tr><td>${g}. sınıf</td><td class="n">${f(oyun[g])}</td><td class="n">${f(kod[g])}</td><td class="n">${f(waG[g])}</td><td class="n">${DESK ? f(gel[g]) : "–"}</td></tr>`; }).join("");
+  $("bk").textContent = ilk ? "–" : tk; $("bg").textContent = DESK && !ilk ? tg : "–"; $("bo").textContent = DESK && tk ? Math.round(tg / tk * 100) + "%" : "–";
+  if (!DESK) return;
+  $("sum").innerHTML = HEDIYE.map((h, i) => `<tr><td>${h}</td><td class="n">${stok[i]}</td><td class="n">${verilen[i] || 0}</td><td class="n"><b>${kalan(i)}</b></td></tr>`).join("") + `<tr><td>${YEDEK_AD}</td><td class="n">–</td><td class="n">${verilen[YEDEK] || 0}</td><td class="n">–</td></tr>`;
+  $("tb").innerHTML = yerel.slice().reverse().map(r => `<tr><td>${esc(r.t)}</td><td><b>${esc(fmtCode(r.c))}</b></td><td>${esc(r.c[0])}</td><td>${esc(ad(r.p))}</td><td>${r.wa ? "✓" : ""}</td></tr>`).join("") || `<tr><td colspan="5">Bu cihazda henüz hediye açılmadı.</td></tr>`;
+}
+function stokForm() { $("stk").innerHTML = HEDIYE.map((h, i) => `<label>${h}<input type="number" min="0" max="255" data-i="${i}" value="${stok[i]}"></label>`).join(""); }
+
 function draw() {
   const pool = HEDIYE.map((_, i) => ({ i, n: kalan(i) })).filter(x => x.n > 0), total = pool.reduce((a, x) => a + x.n, 0);
   if (!total) return YEDEK;
   const r = new Uint32Array(1); crypto.getRandomValues(r); let k = r[0] % total;
   for (const x of pool) { if (k < x.n) return x.i; k -= x.n; } return YEDEK;
 }
-const shown = d => res("used", `⚠ Bu kodun hediyesi daha önce açıldı: <b>${esc(ad(d.p))}</b>${d.veli ? " · velisiyle geldi" : ""}`);
+const shown = d => res("used", `⚠ Bu kodun hediyesi daha önce açıldı: <b>${esc(ad(d.p))}</b>`);
 $("f").onsubmit = async e => {
   e.preventDefault(); $("reg").style.display = "none"; $("rev").className = "reveal"; current = null;
   const v = validate($("code").value); if (!v.ok) return res("bad", "✗ " + esc(v.msg));
-  $("chk").disabled = true;
+  $("chk").disabled = true; res("ok", "Kontrol ediliyor…");
   try {
-    const ex = await val(NS, "kod-" + v.c);
+    const ex = await val(NS, "kod-" + v.c, true);
     if (ex) return shown(dec(ex));
     current = v; res("ok", `✓ GEÇERLİ kod · ${v.grade}. sınıf görevi`); $("reg").style.display = "flex";
   } catch (err) { res("bad", "✗ Sunucuya ulaşılamadı, tekrar deneyin."); }
@@ -206,41 +209,41 @@ $("veli").onchange = () => { $("open").disabled = !$("veli").checked; };
 $("reg").onsubmit = async e => {
   e.preventDefault(); if (!current) return;
   if (!$("veli").checked) return res("used", "Hediye veliye teslim edilir. Öğrenci velisiyle birlikte tekrar gelmeli.");
-  const v = current, wa = $("wa").checked; $("open").disabled = true;
+  const v = current, wa = $("wa").checked; $("open").disabled = true; res("ok", "Hediye açılıyor…");
   try {
-    await loadRecs();
-    const p = draw(), code = enc(v.c, p, true, wa);
-    const r = await api(`/create/${NS}/kod-${v.c}?initializer=${code}`);
-    if (r.status === 409) { const ex = await val(NS, "kod-" + v.c); $("reg").style.display = "none"; return shown(dec(ex)); }
+    const p = draw();
+    const r = await api(`/create/${NS}/kod-${v.c}?initializer=${enc(p, true, wa)}`, true);
+    if (r.status === 409) { const ex = await val(NS, "kod-" + v.c, true); $("reg").style.display = "none"; return shown(dec(ex)); }
     if (r.status !== 201) throw new Error("kayıt");
-    const s = await api(`/hit/${NS}/seq`);
-    if (s.status === 200) await api(`/create/${NS}/rec-${s.body.value}?initializer=${code}`);
+    verilen[p] = (verilen[p] || 0) + 1; gel[v.grade] = (gel[v.grade] || 0) + 1;
+    yerel.push({ c: v.c, p, wa, t: new Date().toLocaleString("tr-TR") }); saveYerel();
     $("reg").reset(); $("reg").style.display = "none"; $("res").className = "res"; current = null;
     $("rev").className = "reveal on"; $("revS").textContent = "";
     let n = 0; const spin = setInterval(() => { $("revP").textContent = HEDIYE[n % HEDIYE.length]; if (++n > 22) {
-      clearInterval(spin); $("revP").textContent = ad(p); $("revS").textContent = `${fmtCode(v.c)} · ${v.grade}. sınıf`; $("code").value = ""; $("code").focus(); refresh();
+      clearInterval(spin); $("revP").textContent = ad(p); $("revS").textContent = `${fmtCode(v.c)} · ${v.grade}. sınıf`; $("code").value = ""; $("code").focus(); render();
     } }, 80);
+    api(`/hit/${NS}/ver-${p}`, true).catch(() => {});
+    api(`/hit/${NS}/gel-${v.grade}`, true).catch(() => {});
   } catch (err) { res("bad", "✗ Kaydedilemedi, internet bağlantısını kontrol edip tekrar deneyin."); $("open").disabled = !$("veli").checked; }
 };
 $("saveS").onclick = async () => {
   const vals = [...$("stk").querySelectorAll("input")].map(i => Math.max(0, Math.min(255, Math.round(+i.value || 0))));
   const packed = vals.reduce((a, x, i) => a + x * 256 ** i, 0);
-  $("saveS").disabled = true;
+  $("saveS").disabled = true; $("saveS").textContent = "Kaydediliyor…";
   try {
-    const k = await api(`/hit/${NS}/stokver`); if (k.status !== 200) throw 0;
-    const r = await api(`/create/${NS}/stokv-${k.body.value}?initializer=${packed}`); if (r.status !== 201) throw 0;
+    const k = await api(`/hit/${NS}/stokver`, true); if (k.status !== 200) throw 0;
+    const r = await api(`/create/${NS}/stokv-${k.body.value}?initializer=${packed}`, true); if (r.status !== 201) throw 0;
     stok = vals; stokForm(); render(); $("saveS").textContent = "Kaydedildi ✓";
   } catch (e) { $("saveS").textContent = "Kaydedilemedi, tekrar deneyin"; }
-  finally { $("saveS").disabled = false; setTimeout(() => $("saveS").textContent = "Stoğu kaydet", 2000); }
+  finally { $("saveS").disabled = false; setTimeout(() => $("saveS").textContent = "Stoğu kaydet", 2500); }
 };
-const toTsv = () => "Sıra\tKod\tSınıf\tHediye\tVelisiyle\tWhatsApp\n" + recs.map(r => [r.n, fmtCode(r.c), r.c[0], ad(r.p), r.veli ? "Evet" : "", r.wa ? "Evet" : ""].join("\t")).join("\n");
+const toTsv = () => "Saat\tKod\tSınıf\tHediye\tWhatsApp\n" + yerel.map(r => [r.t, fmtCode(r.c), r.c[0], ad(r.p), r.wa ? "Evet" : ""].join("\t")).join("\n");
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(toTsv()); $("copy").textContent = "Kopyalandı ✓"; } catch (e) { $("copy").textContent = "Kopyalanamadı"; } };
-$("yenile").onclick = refresh;
+$("yenile").onclick = () => { if (!busy) refresh(); };
 
-const DESK = KEY.length >= 10;
 if (DESK) { $("desk").style.display = "block"; $("desk2").style.display = "block"; status("Bağlanıyor…"); stokForm(); }
 else status("Yalnızca sayım gösteriliyor. Hediye masası için size verilen tam bağlantıyı açın.");
-render(); refresh(); setInterval(refresh, 30000);
+render(); refresh(); setInterval(() => { if (!busy && !q.length) refresh(); }, 90000);
 }
 </script>
 </body>
