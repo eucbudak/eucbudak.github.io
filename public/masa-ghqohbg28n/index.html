@@ -59,9 +59,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{col
       </form>
       <div class="res" id="res"></div>
       <form id="reg" class="row" style="display:none;margin-top:12px">
-        <label class="chk"><input type="checkbox" id="veli"> Velisiyle geldi <small>(hediye veliye teslim edilir)</small></label>
-        <label class="chk"><input type="checkbox" id="wa"> Velisi kodu WhatsApp'tan göndermiş</label>
-        <button class="sun" id="open" disabled>🎁 Hediyeyi aç</button>
+        <button class="sun" id="open">🎁 Hediyeyi aç</button>
       </form>
       <div class="reveal" id="rev"><div class="p" id="revP"></div><small id="revS"></small></div>
     </div>
@@ -86,7 +84,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{col
       <h2>Bu cihazda açılan hediyeler</h2>
       <p class="mute">Bir kodun hediyesi her cihazdan sorgulanabilir. Bu liste yalnızca bu cihazda açılanları gösterir.</p>
       <div class="row" style="margin-bottom:10px"><button class="alt" id="copy">Tabloyu kopyala (Excel'e yapıştırılır)</button></div>
-      <div class="scroll"><table><thead><tr><th>Saat</th><th>Kod</th><th>Sınıf</th><th>Hediye</th><th>WhatsApp</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Saat</th><th>Kod</th><th>Sınıf</th><th>Hediye</th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
   </div>
 </div>
@@ -185,7 +183,7 @@ function render() {
   $("bk").textContent = G.every(g => kod[g] !== undefined) ? tk : "…"; $("bg").textContent = DESK ? (G.every(g => gel[g] !== undefined) ? tg : "…") : "–"; $("bo").textContent = DESK && tk ? Math.round(tg / tk * 100) + "%" : "–";
   if (!DESK) return;
   $("sum").innerHTML = HEDIYE.map((h, i) => `<tr><td>${h}</td><td class="n">${stok[i]}</td><td class="n">${verilen[i] || 0}</td><td class="n"><b>${kalan(i)}</b></td></tr>`).join("") + `<tr><td>${YEDEK_AD}</td><td class="n">–</td><td class="n">${verilen[YEDEK] || 0}</td><td class="n">–</td></tr>`;
-  $("tb").innerHTML = yerel.slice().reverse().map(r => `<tr><td>${esc(r.t)}</td><td><b>${esc(fmtCode(r.c))}</b></td><td>${esc(r.c[0])}</td><td>${esc(ad(r.p))}</td><td>${r.wa ? "✓" : ""}</td></tr>`).join("") || `<tr><td colspan="5">Bu cihazda henüz hediye açılmadı.</td></tr>`;
+  $("tb").innerHTML = yerel.slice().reverse().map(r => `<tr><td>${esc(r.t)}</td><td><b>${esc(fmtCode(r.c))}</b></td><td>${esc(r.c[0])}</td><td>${esc(ad(r.p))}</td></tr>`).join("") || `<tr><td colspan="4">Bu cihazda henüz hediye açılmadı.</td></tr>`;
 }
 function stokForm() { $("stk").innerHTML = HEDIYE.map((h, i) => `<label>${h}<input type="number" min="0" max="255" data-i="${i}" value="${stok[i]}"></label>`).join(""); }
 
@@ -207,26 +205,24 @@ $("f").onsubmit = async e => {
   } catch (err) { res("bad", "✗ Sunucuya ulaşılamadı, tekrar deneyin."); }
   finally { $("chk").disabled = false; }
 };
-$("veli").onchange = () => { $("open").disabled = !$("veli").checked; };
 $("reg").onsubmit = async e => {
   e.preventDefault(); if (!current) return;
-  if (!$("veli").checked) return res("used", "Hediye veliye teslim edilir. Öğrenci velisiyle birlikte tekrar gelmeli.");
-  const v = current, wa = $("wa").checked; $("open").disabled = true; res("ok", "Hediye açılıyor…");
+  const v = current, wa = false; $("open").disabled = true; res("ok", "Hediye açılıyor…");
   try {
     const p = draw();
-    const r = await api(`/create/${NS}/kod-${v.c}?initializer=${enc(p, true, wa)}`, true);
+    const r = await api(`/create/${NS}/kod-${v.c}?initializer=${enc(p, false, false)}`, true);
     if (r.status === 409) { const ex = await val(NS, "kod-" + v.c, true); $("reg").style.display = "none"; return shown(dec(ex)); }
     if (r.status !== 201) throw new Error("kayıt");
     verilen[p] = (verilen[p] || 0) + 1; gel[v.grade] = (gel[v.grade] || 0) + 1;
     yerel.push({ c: v.c, p, wa, t: new Date().toLocaleString("tr-TR") }); saveYerel();
-    $("reg").reset(); $("reg").style.display = "none"; $("res").className = "res"; current = null;
+    $("open").disabled = false; $("reg").style.display = "none"; $("res").className = "res"; current = null;
     $("rev").className = "reveal on"; $("revS").textContent = "";
     let n = 0; const spin = setInterval(() => { $("revP").textContent = HEDIYE[n % HEDIYE.length]; if (++n > 22) {
       clearInterval(spin); $("revP").textContent = ad(p); $("revS").textContent = `${fmtCode(v.c)} · ${v.grade}. sınıf`; $("code").value = ""; $("code").focus(); render();
     } }, 80);
     api(`/hit/${NS}/ver-${p}`, true).catch(() => {});
     api(`/hit/${NS}/gel-${v.grade}`, true).catch(() => {});
-  } catch (err) { res("bad", "✗ Kaydedilemedi, internet bağlantısını kontrol edip tekrar deneyin."); $("open").disabled = !$("veli").checked; }
+  } catch (err) { res("bad", "✗ Kaydedilemedi, internet bağlantısını kontrol edip tekrar deneyin."); $("open").disabled = false; }
 };
 $("saveS").onclick = async () => {
   const vals = [...$("stk").querySelectorAll("input")].map(i => Math.max(0, Math.min(255, Math.round(+i.value || 0))));
@@ -239,7 +235,7 @@ $("saveS").onclick = async () => {
   } catch (e) { $("saveS").textContent = "Kaydedilemedi, tekrar deneyin"; }
   finally { $("saveS").disabled = false; setTimeout(() => $("saveS").textContent = "Stoğu kaydet", 2500); }
 };
-const toTsv = () => "Saat\tKod\tSınıf\tHediye\tWhatsApp\n" + yerel.map(r => [r.t, fmtCode(r.c), r.c[0], ad(r.p), r.wa ? "Evet" : ""].join("\t")).join("\n");
+const toTsv = () => "Saat\tKod\tSınıf\tHediye\n" + yerel.map(r => [r.t, fmtCode(r.c), r.c[0], ad(r.p)].join("\t")).join("\n");
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(toTsv()); $("copy").textContent = "Kopyalandı ✓"; } catch (e) { $("copy").textContent = "Kopyalanamadı"; } };
 $("yenile").onclick = () => { if (!busy) refresh(); };
 
