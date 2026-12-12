@@ -144,6 +144,8 @@ h1 span{color:var(--sun)}
   .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#ff9d2e);border-radius:8px;transition:width .3s}
   .q{background:#fff8e8;color:#1d1450;border-radius:18px;padding:8px 14px;text-align:center;font-weight:800;font-size:clamp(24px,7.5vw,34px);line-height:1.15;margin-bottom:8px;box-shadow:0 5px 0 #b9b0e6;min-height:58px;display:grid;place-items:center}
   .q small{display:block;font-size:14px;font-weight:600;color:#5b4fa0}
+  .q.final{background:var(--sun);box-shadow:0 5px 0 #c98f00}
+  .q.long{font-size:clamp(18px,5.2vw,23px);line-height:1.2}
   .cab{position:relative;flex:1;min-height:360px;border-radius:22px;overflow:hidden;border:3px solid #3a2d8f;background:#0c0826;touch-action:none}
   .cab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
@@ -319,9 +321,80 @@ function makeRes() {
   const [ip, ans, a, b] = RES[resSira.pop()];
   return { txt: `${ip} = ?<small>Resfebe: resim + harfler hangi kelime?</small>`, ans, opts: [ans, a, b].sort(() => Math.random() - .5), word: true };
 }
+/* Bilmeceler: [soru, doğru, yanlış1, yanlış2] */
+const BIL = [
+  ["Dışı yeşil, içi kırmızı, çekirdekleri kara", "KARPUZ", "ELMA", "KİRAZ"],
+  ["Dört ayağı var ama hiç yürüyemez", "MASA", "KEDİ", "TREN"],
+  ["Akrebi var ama kimseyi sokmaz", "SAAT", "KUTU", "DOLAP"],
+  ["Dişleri var ama hiç ısırmaz", "TARAK", "KAŞIK", "SİLGİ"],
+  ["İçinden aldıkça büyür", "ÇUKUR", "BALON", "KUTU"],
+  ["Bir küçük fıçı, içinde iki türlü turşu", "YUMURTA", "LİMON", "CEVİZ"],
+  ["Yer altında yağlı kayış", "YILAN", "SOLUCAN", "KÖSTEBEK"],
+  ["Kışın boynumuza sarılır, bizi sıcak tutar", "ATKI", "ÇORAP", "TERLİK"],
+  ["Sayfaları var, konuşmaz ama çok şey anlatır", "KİTAP", "KUTU", "MASA"],
+  ["Gündüz gökte parlar, akşam batar", "GÜNEŞ", "BULUT", "YILDIZ"]
+];
+/* Genel kültür ve fen: [soru, doğru, yanlış1, yanlış2] */
+const GK = [
+  ["Güneş sisteminin en büyük gezegeni hangisi?", "JÜPİTER", "MARS", "VENÜS"],
+  ["Güneş'e en yakın gezegen hangisi?", "MERKÜR", "MARS", "SATÜRN"],
+  ["“Kızıl gezegen” diye bilinen gezegen hangisi?", "MARS", "VENÜS", "JÜPİTER"],
+  ["Dünya'nın doğal uydusu hangisi?", "AY", "GÜNEŞ", "MARS"],
+  ["Bitkiler fotosentezle havaya hangi gazı verir?", "OKSİJEN", "AZOT", "HELYUM"],
+  ["Saf su kaç derecede donar?", "0 °C", "10 °C", "100 °C"],
+  ["Saf su deniz seviyesinde kaç derecede kaynar?", "100 °C", "50 °C", "200 °C"],
+  ["Türkiye'nin başkenti neresi?", "ANKARA", "İSTANBUL", "İZMİR"],
+  ["Türkiye'nin en yüksek dağı hangisi?", "AĞRI", "ERCİYES", "ULUDAĞ"],
+  ["Dünyanın en büyük okyanusu hangisi?", "PASİFİK", "HİNT", "ATLAS"],
+  ["Vücudumuzda kanı pompalayan organ hangisi?", "KALP", "MİDE", "BÖBREK"],
+  ["Nefes almamızı sağlayan organ hangisi?", "AKCİĞER", "KALP", "MİDE"],
+  ["Örümceğin kaç bacağı vardır?", "8", "6", "10"],
+  ["Böceklerin kaç bacağı vardır?", "6", "4", "8"],
+  ["Gökkuşağında kaç renk sayılır?", "7", "5", "9"],
+  ["Bir yılda kaç ay vardır?", "12", "10", "14"],
+  ["Mıknatıs hangisini çeker?", "DEMİR", "TAHTA", "CAM"],
+  ["Ses en hızlı hangi ortamda yayılır?", "KATI", "SIVI", "GAZ"],
+  ["Dünya kendi etrafında bir turu yaklaşık kaç saatte döner?", "24", "12", "365"],
+  ["Dünya Güneş'in etrafını yaklaşık kaç günde dolanır?", "365", "30", "24"]
+];
+/* Emoji soruları: [soru, doğru, yanlış1, yanlış2] */
+const EMO = [
+  ["Hangisi sebze?", "🥕", "🍎", "🍌"],
+  ["Hangisi meyve?", "🍓", "🥦", "🌽"],
+  ["Hangisi denizde yaşar?", "🐟", "🐶", "🐱"],
+  ["Hangisi uçar?", "✈️", "🚗", "🚌"],
+  ["Hangisi bir kuş?", "🦅", "🐄", "🐑"],
+  ["Hangisi bir çalgı?", "🎸", "⚽", "🎲"],
+  ["Hangisi kışın giyilir?", "🧤", "🩳", "🩴"],
+  ["Hangisi bir gezegen?", "🪐", "⭐", "☁️"],
+  ["Hangisi yumurtadan çıkar?", "🐣", "🐶", "🐴"],
+  ["Hangisi bir böcek?", "🐞", "🐸", "🐭"]
+];
+const sira = {};
+function sirali(ad, arr) { if (!sira[ad] || !sira[ad].length) sira[ad] = arr.map((_, i) => i).sort(() => Math.random() - .5); return arr[sira[ad].pop()]; }
+function bank(ad, arr, etiket, emoji) {
+  const [q, ans, a, b] = sirali(ad, arr);
+  return { txt: `${q}<small>${etiket}</small>`, ans, opts: [ans, a, b].sort(() => Math.random() - .5), word: !emoji, emoji };
+}
+function makeEmojiSay() {
+  const e = pick(["🐝", "⭐", "🍎", "🐟", "🎈", "🍪"]), a = rnd(2, 5), b = rnd(1, 4), ans = a + b;
+  const opts = [ans]; for (const v of [ans + 1, ans - 1, ans + 2, ans - 2].sort(() => Math.random() - .5)) if (opts.length < 3 && v > 0 && !opts.includes(v)) opts.push(v);
+  return { txt: `${e.repeat(a)} + ${e.repeat(b)} = ?<small>Kaç tane ${e} var?</small>`, ans, opts: opts.sort(() => Math.random() - .5) };
+}
 const yaz = v => typeof v === "string" ? v : fmt(v);
+let sonTur = "";
 function makeQ(g) {
-  if (Math.random() < .3) return makeRes();
+  let tur;
+  do {
+    const r = Math.random();
+    tur = r < .4 ? "mat" : r < .55 ? "res" : r < .7 ? "bil" : r < .88 ? "gk" : "emo";
+  } while (tur === sonTur && tur !== "mat" && Math.random() < .7);
+  sonTur = tur;
+  if (tur === "res") return makeRes();
+  if (tur === "bil") return bank("bil", BIL, "Bilmece: bil bakalım ne?");
+  if (tur === "gk") return bank("gk", GK, "Bilgi yarışması");
+  if (tur === "emo") return bank("emo", EMO, "Doğru resmi yakala!", true);
+  if (g <= 5 && Math.random() < .25) return makeEmojiSay();
   const [txt, ans] = pick(Q[g])();
   const pool = [ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, -ans, ans * 2, ans + 5]
     .filter(v => v !== ans && Number.isFinite(v) && (g >= 6 || v >= 0));
@@ -341,7 +414,10 @@ function beep(f, d = .12, type = "square", vol = .06, slide = 0) {
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d);
   } catch (e) {}
 }
-const sfx = { ok(){ beep(523,.1); setTimeout(()=>beep(784,.15),90); }, bad(){ beep(200,.3,"sawtooth",.07,.5); }, win(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.08),i*140)); }, miss(){ beep(330,.15,"triangle",.05,.7); } };
+const sfx = { ok(){ beep(523,.1); setTimeout(()=>beep(784,.15),90); }, bad(){ beep(200,.3,"sawtooth",.07,.5); }, win(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.08),i*140)); }, miss(){ beep(330,.15,"triangle",.05,.7); },
+  combo(){ [660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.12,"square",.05),i*70)); },
+  star(){ [880,1320].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.07),i*90)); },
+  final(){ [392,523,659,784,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,"triangle",.07),i*120)); } };
 $("snd").onclick = () => { muted = !muted; store.set("knt_mute", muted); $("snd").textContent = muted ? "🔇" : "🔊"; };
 
 /* ===== Ekranlar ===== */
@@ -375,19 +451,27 @@ const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.rand
 
 let S = null, raf = 0, last = 0;
 function newGame() {
-  S = { score: 0, lives: CONFIG.can, x: W / 2, tx: null, dir: 0, wave: null, q: null, parts: [], pops: [], shake: 0, flash: 0, wait: .8, over: false, t: 0 };
+  S = { score: 0, lives: CONFIG.can, x: W / 2, tx: null, dir: 0, wave: null, q: null, parts: [], pops: [], shake: 0, flash: 0, wait: .8, over: false, t: 0, streak: 0, shield: false, star: null, final: false, glow: 0 };
   report("oyun"); show("s-game"); fit(); S.x = W / 2; hud(); $("q").textContent = "Hazır ol!";
   cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
 }
 const speed = () => (H / 8.5) * (1 + Math.floor(S.score / 4) * .12) * (grade >= 6 ? 1.1 : 1);
 function spawn(keep) {
   if (!keep) S.q = makeQ(grade);
-  $("q").innerHTML = S.q.txt + (S.q.txt.includes("<small>") ? "" : " = ?");
-  const r = S.q.word ? Math.min(46, W / 7.4) : Math.min(36, W / 8);
-  S.wave = S.q.opts.map((v, i) => ({ v, x: W * (1 + 2 * i) / 6, y: -r - 10, r, rot: Math.random() * 6, hue: pick([0, 1, 2]) }));
+  S.final = S.score === CONFIG.hedef - 1;
+  $("q").innerHTML = (S.final ? "🌟 SON GÖREV! " : "") + S.q.txt + (S.q.txt.includes("<small>") ? "" : " = ?");
+  $("q").classList.toggle("final", S.final);
+  $("q").classList.toggle("long", S.q.txt.replace(/<small>.*$/, "").length > 20 && !S.q.txt.includes("🐝") && !/[⭐🍎🐟🎈🍪]{3}/u.test(S.q.txt));
+  let r = S.q.word ? Math.min(46, W / 7.4) : S.q.emoji ? Math.min(40, W / 8) : Math.min(36, W / 8);
+  if (S.final) { r = Math.min(r * 1.25, W / 7.6); if (!keep) sfx.final(); }
+  S.wave = S.q.opts.map((v, i) => ({ v, x: W * (1 + 2 * i) / 6, y: -r - 10, r, rot: Math.random() * 6, hue: S.final ? 1 : pick([0, 1, 2]) }));
+  /* kalkan yıldızı: kalkanı yokken, ara sıra, cevaplardan biraz sonra düşer */
+  if (!S.final && !S.shield && !S.star && S.score >= 1 && Math.random() < .3) {
+    S.star = { x: W * (1 + 2 * rnd(0, 2)) / 6, y: -r - 10 - H * .28, r: Math.min(22, W / 16), rot: 0 };
+  }
 }
 function hud() {
-  $("hearts").textContent = "❤️".repeat(S.lives) + "🖤".repeat(CONFIG.can - S.lives);
+  $("hearts").textContent = "❤️".repeat(S.lives) + "🖤".repeat(CONFIG.can - S.lives) + (S.shield ? " 🛡️" : "");
   $("sc").textContent = `${S.score}/${CONFIG.hedef}`; $("bar").style.width = (S.score / CONFIG.hedef * 100) + "%";
 }
 function burst(x, y, col, n = 18) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 60 + Math.random() * 180; S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: .7, col }); } }
@@ -412,6 +496,13 @@ function update(dt) {
     }
     if (S.wave && S.wave.every(m => m.y - m.r > H)) { S.wave = null; S.keep = true; S.wait = .5; pop("Kaçırdın, tekrar!", "#c9c2ee"); sfx.miss(); }
   }
+  if (S.star) {
+    const st = S.star; st.y += speed() * dt; st.rot += dt * 3;
+    if (Math.abs(st.x - S.x) < st.r + rw * .7 && st.y + st.r > ry - 34 && st.y - st.r < ry + 20) {
+      S.star = null; S.shield = true; burst(st.x, st.y, "#ffc83d", 22); pop("⭐ Kalkan kazandın!", "#ffc83d"); sfx.star(); hud();
+    } else if (st.y - st.r > H) S.star = null;
+  }
+  S.glow = Math.max(0, S.glow - dt);
   S.parts = S.parts.filter(p => (p.l -= dt) > 0); for (const p of S.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; }
   S.pops = S.pops.filter(p => (p.l -= dt) > 0); for (const p of S.pops) p.y -= 30 * dt;
   S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt);
@@ -419,12 +510,22 @@ function update(dt) {
 function hit(m) {
   const good = m.v === S.q.ans; S.wave = null; S.keep = false;
   if (good) {
-    S.score++; burst(m.x, m.y, "#3ee6a6", 24); pop(pick(["Harika!", "Süper!", "Bravo!", "Tam isabet!"]), "#3ee6a6"); sfx.ok(); S.wait = .55;
-    if (S.score >= CONFIG.hedef) { hud(); S.over = true; setTimeout(win, 500); return; }
+    S.score++; S.streak++; burst(m.x, m.y, "#3ee6a6", 24); sfx.ok(); S.wait = .55;
+    if (S.score >= CONFIG.hedef) {
+      for (let i = 0; i < 5; i++) burst(rnd(30, W - 30), rnd(60, H * .6), pick(["#ffc83d", "#3ee6a6", "#ff5d73", "#7c5cff", "#4fc3ff"]), 26);
+      pop("🌟 GÖREV TAMAM! 🌟", "#ffc83d"); S.glow = 1; hud(); S.over = true; draw(); setTimeout(win, 900); return;
+    }
+    if (S.streak % 3 === 0) {
+      pop(`🔥 ${S.streak}${({ 3: "'lü", 6: "'lı", 9: "'lu", 12: "'li" })[S.streak] || "'li"} seri!`, "#ff9d2e"); S.glow = .8; sfx.combo();
+      for (let i = 0; i < 3; i++) burst(rnd(40, W - 40), rnd(80, H * .5), pick(["#ffc83d", "#ff9d2e", "#ff5d73"]), 16);
+    } else pop(pick(["Harika!", "Süper!", "Bravo!", "Tam isabet!"]), "#3ee6a6");
   } else {
-    S.lives--; burst(m.x, m.y, "#ff5d73", 20); S.shake = .35; S.flash = .3; sfx.bad();
-    pop("Doğru cevap: " + yaz(S.q.ans), "#ffc83d"); S.wait = 1.3;
-    if (S.lives <= 0) { hud(); S.over = true; setTimeout(lose, 900); }
+    S.streak = 0; burst(m.x, m.y, "#ff5d73", 20); S.shake = .35; S.wait = 1.4;
+    if (S.shield) { S.shield = false; sfx.miss(); pop("🛡️ Kalkan korudu! Cevap: " + yaz(S.q.ans), "#ffc83d"); }
+    else {
+      S.lives--; S.flash = .3; sfx.bad(); pop("Doğru cevap: " + yaz(S.q.ans), "#ffc83d");
+      if (S.lives <= 0) { hud(); S.over = true; setTimeout(lose, 900); }
+    }
   }
   hud();
 }
@@ -437,8 +538,11 @@ function draw() {
   cx.fillStyle = "#0c0826"; cx.fillRect(-10, -10, W + 20, H + 20);
   for (const s of stars) { const y = (s.y * H + S.t * 40 * s.z) % H; cx.globalAlpha = s.z; cx.fillStyle = "#fff"; cx.fillRect(s.x * W, y, s.z * 2.2, s.z * 2.2); }
   cx.globalAlpha = 1;
+  if (S.glow) { const gg = cx.createRadialGradient(W / 2, H * .45, 10, W / 2, H * .45, W * .8); gg.addColorStop(0, `rgba(255,200,61,${S.glow * .35})`); gg.addColorStop(1, "rgba(255,200,61,0)"); cx.fillStyle = gg; cx.fillRect(0, 0, W, H); }
   if (S.wave) for (const m of S.wave) planet(m);
+  if (S.star) starItem(S.star);
   rocket(S.x, H - 58);
+  if (S.shield) { cx.strokeStyle = `rgba(79,195,255,${.55 + Math.sin(S.t * 6) * .25})`; cx.lineWidth = 4; cx.beginPath(); cx.arc(S.x, H - 64, Math.max(40, W * .1), 0, 6.28); cx.stroke(); }
   for (const p of S.parts) { cx.globalAlpha = Math.max(0, p.l / .7); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, 4, 0, 6.28); cx.fill(); }
   cx.globalAlpha = 1; cx.textAlign = "center";
   for (const p of S.pops) { cx.globalAlpha = Math.min(1, p.l * 2); cx.font = `800 ${Math.min(34, W / 11, W * 1.5 / p.txt.length)}px "Baloo 2", system-ui, sans-serif`; cx.lineWidth = 6; cx.strokeStyle = "#0c0826"; cx.strokeText(p.txt, W / 2, p.y); cx.fillStyle = p.col; cx.fillText(p.txt, W / 2, p.y); }
@@ -446,15 +550,26 @@ function draw() {
   if (S.flash) { cx.fillStyle = `rgba(255,93,115,${S.flash})`; cx.fillRect(0, 0, W, H); }
   cx.restore();
 }
+function starItem(st) {
+  cx.save(); cx.translate(st.x, st.y); cx.rotate(st.rot);
+  cx.fillStyle = "rgba(255,200,61,.25)"; cx.beginPath(); cx.arc(0, 0, st.r * 1.5, 0, 6.28); cx.fill();
+  cx.fillStyle = "#ffc83d"; cx.beginPath();
+  for (let i = 0; i < 10; i++) { const rr = i % 2 ? st.r * .45 : st.r, an = -Math.PI / 2 + i * Math.PI / 5; cx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+  cx.closePath(); cx.fill(); cx.restore();
+}
 function planet(m) {
+  if (S.final) { cx.strokeStyle = `rgba(255,200,61,${.5 + Math.sin(S.t * 5) * .3})`; cx.lineWidth = 4; cx.beginPath(); cx.arc(m.x, m.y, m.r + 6, 0, 6.28); cx.stroke(); }
   const [a, b] = PAL[m.hue], g = cx.createRadialGradient(m.x - m.r * .35, m.y - m.r * .35, m.r * .1, m.x, m.y, m.r);
   g.addColorStop(0, a); g.addColorStop(1, b);
   cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.arc(m.x, m.y, m.r + 6, 0, 6.28); cx.fill();
   cx.fillStyle = g; cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.28); cx.fill();
   cx.fillStyle = "rgba(0,0,0,.14)";
   for (let i = 0; i < 3; i++) { const an = m.rot + i * 2.1; cx.beginPath(); cx.arc(m.x + Math.cos(an) * m.r * .55, m.y + Math.sin(an) * m.r * .55, m.r * (.12 + i * .03), 0, 6.28); cx.fill(); }
-  const t = yaz(m.v), fs = typeof m.v === "string" ? Math.min(28, m.r * 1.85 / (t.length * .62)) : Math.min(m.r * (t.length > 3 ? .72 : .95), 34);
-  cx.font = `800 ${fs}px "Baloo 2", system-ui, sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
+  const t = yaz(m.v);
+  cx.textAlign = "center"; cx.textBaseline = "middle";
+  if (S.q && S.q.emoji) { cx.globalAlpha = 1; cx.fillStyle = "#fff"; cx.font = `${Math.round(m.r * 1.05)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif`; cx.fillText(t, m.x, m.y + 3); return; }
+  const fs = typeof m.v === "string" ? Math.min(27, m.r * 1.7 / ([...t].length * .62)) : Math.min(m.r * (t.length > 3 ? .72 : .95), 34);
+  cx.font = `800 ${fs}px "Baloo 2", system-ui, sans-serif`;
   cx.lineWidth = 5; cx.strokeStyle = "rgba(20,10,60,.75)"; cx.strokeText(t, m.x, m.y + 2); cx.fillStyle = "#fff"; cx.fillText(t, m.x, m.y + 2);
 }
 function rocket(x, y) {
