@@ -160,10 +160,12 @@ const kalan = i => Math.max(0, (stok[i] || 0) - (verilen[i] || 0));
 async function refresh() {
   $("t").textContent = "Güncelleniyor…";
   try {
-    for (const g of G) { oyun[g] = await val(SAYAC, "oyun-" + g); kod[g] = await val(SAYAC, "kod-" + g); waG[g] = await val(SAYAC, "wa-" + g); }
+    ilk = false;
+    for (const g of G) { kod[g] = await val(SAYAC, "kod-" + g); render(); }
+    if (DESK) for (const g of G) { gel[g] = await val(NS, "gel-" + g); render(); }
+    for (const g of G) { oyun[g] = await val(SAYAC, "oyun-" + g); waG[g] = await val(SAYAC, "wa-" + g); render(); }
     if (DESK) {
-      for (const g of G) gel[g] = await val(NS, "gel-" + g);
-      for (const i of [0, 1, 2, 3, 4, 5, YEDEK]) verilen[i] = await val(NS, "ver-" + i);
+      for (const i of [0, 1, 2, 3, 4, 5, YEDEK]) { verilen[i] = await val(NS, "ver-" + i); render(); }
       if (!$("stk").contains(document.activeElement)) {
         const k = await val(NS, "stokver");
         if (k) { const v = await val(NS, "stokv-" + k); if (v) stok = DEF.map((_, i) => Math.floor(v / 256 ** i) % 256); }
@@ -176,11 +178,11 @@ async function refresh() {
 }
 
 function render() {
-  const f = x => ilk || x === undefined ? "–" : x;
+  const f = x => x === undefined ? "…" : x;
   let tk = 0, tg = 0;
   $("live").innerHTML = G.map(g => { tk += kod[g] || 0; tg += gel[g] || 0;
     return `<tr><td>${g}. sınıf</td><td class="n">${f(oyun[g])}</td><td class="n">${f(kod[g])}</td><td class="n">${f(waG[g])}</td><td class="n">${DESK ? f(gel[g]) : "–"}</td></tr>`; }).join("");
-  $("bk").textContent = ilk ? "–" : tk; $("bg").textContent = DESK && !ilk ? tg : "–"; $("bo").textContent = DESK && tk ? Math.round(tg / tk * 100) + "%" : "–";
+  $("bk").textContent = G.every(g => kod[g] !== undefined) ? tk : "…"; $("bg").textContent = DESK ? (G.every(g => gel[g] !== undefined) ? tg : "…") : "–"; $("bo").textContent = DESK && tk ? Math.round(tg / tk * 100) + "%" : "–";
   if (!DESK) return;
   $("sum").innerHTML = HEDIYE.map((h, i) => `<tr><td>${h}</td><td class="n">${stok[i]}</td><td class="n">${verilen[i] || 0}</td><td class="n"><b>${kalan(i)}</b></td></tr>`).join("") + `<tr><td>${YEDEK_AD}</td><td class="n">–</td><td class="n">${verilen[YEDEK] || 0}</td><td class="n">–</td></tr>`;
   $("tb").innerHTML = yerel.slice().reverse().map(r => `<tr><td>${esc(r.t)}</td><td><b>${esc(fmtCode(r.c))}</b></td><td>${esc(r.c[0])}</td><td>${esc(ad(r.p))}</td><td>${r.wa ? "✓" : ""}</td></tr>`).join("") || `<tr><td colspan="5">Bu cihazda henüz hediye açılmadı.</td></tr>`;
