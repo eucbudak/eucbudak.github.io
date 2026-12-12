@@ -126,7 +126,7 @@ async function pump() {
       } catch (e) { await sleep(2000); }
     }
     out ? job.resolve(out) : job.reject(new Error("ağ"));
-    await sleep(1000);
+    await sleep(DESK ? 1000 : 400);
   }
   busy = false;
 }
@@ -150,13 +150,17 @@ const status = (t, cls) => { $("st").textContent = t; $("st").className = "statu
 const res = (cls, html) => { $("res").className = "res on " + cls; $("res").innerHTML = html; };
 
 let stok = DEF.slice(), verilen = {}, gel = {}, oyun = {}, kod = {}, waG = {}, current = null, ilk = true;
+/* son bilinen sayılar: sayfa açılır açılmaz gösterilir, arkada güncellenir */
+const CK = "knt_sayim_" + (DESK ? KEY : "genel");
+try { const c = JSON.parse(localStorage.getItem(CK)); if (c) { ({ oyun, kod, waG, gel, verilen } = c); if (c.stok) stok = c.stok; ilk = false; $("t").textContent = "Son bilinen: " + c.t + " · güncelleniyor…"; } } catch (e) {}
+const saveCache = () => { try { localStorage.setItem(CK, JSON.stringify({ oyun, kod, waG, gel, verilen, stok, t: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) })); } catch (e) {} };
 const LS = "knt_masa_" + KEY;
 let yerel = []; try { yerel = JSON.parse(localStorage.getItem(LS)) || []; } catch (e) {}
 const saveYerel = () => { try { localStorage.setItem(LS, JSON.stringify(yerel)); } catch (e) {} };
 const kalan = i => Math.max(0, (stok[i] || 0) - (verilen[i] || 0));
 
 async function refresh() {
-  $("t").textContent = "Güncelleniyor…";
+  $("t").textContent = $("t").textContent.startsWith("Son bilinen") ? $("t").textContent : "Güncelleniyor…";
   try {
     ilk = false;
     for (const g of G) { kod[g] = await val(SAYAC, "kod-" + g); render(); }
@@ -171,7 +175,7 @@ async function refresh() {
       }
       status("✓ Bağlı · bütün cihazlarda aynı kayıtlar", "ok");
     }
-    ilk = false; render(); $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
+    ilk = false; render(); saveCache(); $("t").textContent = "Son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
   } catch (e) { $("t").textContent = "Sunucuya ulaşılamadı, internet bağlantısını kontrol edin."; if (DESK) status("Bağlantı sorunu", "bad"); }
 }
 
