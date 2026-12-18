@@ -95,7 +95,7 @@ const TUZ = "KNT-2027-uzay-canli";              // oyundaki CONFIG.tuz ile AYNI
 const API = "https://abacus.jasoncameron.dev";
 const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const HEDIYE = ["✏️ Serve kalem", "🏎️ Hot Wheels araba", "🫧 Pop it", "🧭 Ücretsiz mizaç testi", "🎓 Ücretsiz özel ders", "🎁 Çeşitli hediyeler"];
-const DEF = [60, 20, 30, 15, 5, 50];
+const DEF = [5, 10, 10, 50, 50, 10];
 const YEDEK = 7, YEDEK_AD = "🎁 Çeşitli hediyeler (yedek)";
 const G = [4, 5, 6, 7];
 const $ = id => document.getElementById(id);
@@ -151,7 +151,7 @@ const res = (cls, html) => { $("res").className = "res on " + cls; $("res").inne
 
 let stok = DEF.slice(), verilen = {}, gel = {}, oyun = {}, kod = {}, waG = {}, current = null, ilk = true;
 /* son bilinen sayılar: sayfa açılır açılmaz gösterilir, arkada güncellenir */
-const CK = "knt_sayim_canli_" + (DESK ? KEY : "genel");
+const CK = "knt_sayim_canli2_" + (DESK ? KEY : "genel");
 try { const c = JSON.parse(localStorage.getItem(CK)); if (c) { ({ oyun, kod, waG, gel, verilen } = c); if (c.stok) stok = c.stok; ilk = false; $("t").textContent = "Son bilinen: " + c.t + " · güncelleniyor…"; } } catch (e) {}
 const saveCache = () => { try { localStorage.setItem(CK, JSON.stringify({ oyun, kod, waG, gel, verilen, stok, t: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) })); } catch (e) {} };
 const LS = "knt_masa_canli_" + KEY;
@@ -169,8 +169,8 @@ async function refresh() {
     if (DESK) {
       for (const i of [0, 1, 2, 3, 4, 5, YEDEK]) { verilen[i] = await val(NS, "ver-" + i); render(); }
       if (!$("stk").contains(document.activeElement)) {
-        const k = await val(NS, "stokver");
-        if (k) { const v = await val(NS, "stokv-" + k); if (v) stok = DEF.map((_, i) => Math.floor(v / 256 ** i) % 256); }
+        const k = await val(NS, "stok2ver");
+        if (k) { const v = await val(NS, "stok2v-" + k); if (v) stok = DEF.map((_, i) => Math.floor(v / 256 ** i) % 256); }
         stokForm();
       }
       status("✓ Bağlı · bütün cihazlarda aynı kayıtlar", "ok");
@@ -233,8 +233,8 @@ $("saveS").onclick = async () => {
   const packed = vals.reduce((a, x, i) => a + x * 256 ** i, 0);
   $("saveS").disabled = true; $("saveS").textContent = "Kaydediliyor…";
   try {
-    const k = await api(`/hit/${NS}/stokver`, true); if (k.status !== 200) throw 0;
-    const r = await api(`/create/${NS}/stokv-${k.body.value}?initializer=${packed}`, true); if (r.status !== 201) throw 0;
+    const k = await api(`/hit/${NS}/stok2ver`, true); if (k.status !== 200) throw 0;
+    const r = await api(`/create/${NS}/stok2v-${k.body.value}?initializer=${packed}`, true); if (r.status !== 201) throw 0;
     stok = vals; stokForm(); render(); $("saveS").textContent = "Kaydedildi ✓";
   } catch (e) { $("saveS").textContent = "Kaydedilemedi, tekrar deneyin"; }
   finally { $("saveS").disabled = false; setTimeout(() => $("saveS").textContent = "Stoğu kaydet", 2500); }
