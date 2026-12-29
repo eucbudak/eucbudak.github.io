@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>KNT Yılbaşı Görevi</title>
+<meta name="claude:search" content="İlkokul ve ortaokul öğrencileri için yılbaşı temalı eğitici oyun. Oyuncu kardan adamı kaydırıp doğru cevabı taşıyan yılbaşı süsünü yakalar, ağacı süsler ve hediye kodu kazanır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Yılbaşı gecesi: koyu çam yeşili zemin, altın vurgu, kırmızı destek, kar; Baloo 2. Telefon önce. */
+:root{color-scheme:dark;--bg:#0c2e2a;--bg2:#12423a;--ink:#fff8e8;--mute:#bfe0d4;--sun:#ffc83d;--vio:#b3263b;--cor:#ff5d73;--ok:#3ee6a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#17564a 0%,var(--bg) 55%,#061a19 100%) fixed;color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 20px;font-weight:800;color:#2b1a00;background:var(--sun);box-shadow:0 5px 0 #c98f00;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c98f00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid #3c7d6c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-kalem" viewBox="0 0 64 64">
+    <g transform="rotate(-28 32 34)"><rect x="27" y="6" width="10" height="38" rx="3" fill="#ff5d73"/><rect x="27" y="6" width="10" height="7" rx="3" fill="#b8263b"/><path d="M27 44h10l-5 12z" fill="#f6dcae"/><path d="M30.6 52.5h2.8L32 56z" fill="#0c2e2a"/></g>
+    <g transform="rotate(28 32 34)"><rect x="27" y="6" width="10" height="38" rx="3" fill="#3ee6a6"/><rect x="27" y="6" width="10" height="7" rx="3" fill="#13916a"/><path d="M27 44h10l-5 12z" fill="#f6dcae"/><path d="M30.6 52.5h2.8L32 56z" fill="#0c2e2a"/></g>
+    <rect x="27" y="4" width="10" height="40" rx="3" fill="#3d7bff"/><rect x="27" y="4" width="10" height="7" rx="3" fill="#1d3f9f"/><rect x="35" y="8" width="3" height="18" rx="1.5" fill="#dfe8ff"/><path d="M27 44h10l-5 13z" fill="#f6dcae"/><path d="M30.5 53h3L32 57z" fill="#0c2e2a"/>
+  </symbol>
+  <symbol id="i-araba" viewBox="0 0 64 64">
+    <path d="M4 42l3-9q4-6 14-7l9-8q4-3 11-2l10 8q10 2 10 10v8z" fill="#2f8fd6"/>
+    <path d="M30 20.5l10-1 7 6.5H25z" fill="#bfe8ff"/>
+    <path d="M7 36h52" stroke="#ffc83d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 30h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="17" cy="43" r="7.5" fill="#0c2e2a"/><circle cx="17" cy="43" r="3" fill="#bfe0d4"/>
+    <circle cx="48" cy="43" r="7.5" fill="#0c2e2a"/><circle cx="48" cy="43" r="3" fill="#bfe0d4"/>
+  </symbol>
+  <symbol id="i-popit" viewBox="0 0 64 64">
+    <rect x="6" y="6" width="52" height="52" rx="14" fill="#fff"/>
+    <g><circle cx="20" cy="20" r="6" fill="#ff5d73"/><circle cx="32" cy="20" r="6" fill="#ff5d73"/><circle cx="44" cy="20" r="6" fill="#ff5d73"/>
+    <circle cx="20" cy="32" r="6" fill="#ffc83d"/><circle cx="32" cy="32" r="6" fill="#ffc83d"/><circle cx="44" cy="32" r="6" fill="#ffc83d"/>
+    <circle cx="20" cy="44" r="6" fill="#3ee6a6"/><circle cx="32" cy="44" r="6" fill="#7c5cff"/><circle cx="44" cy="44" r="6" fill="#3d7bff"/></g>
+    <g fill="#fff" opacity=".6"><circle cx="18" cy="18" r="2"/><circle cx="30" cy="18" r="2"/><circle cx="42" cy="18" r="2"/><circle cx="18" cy="30" r="2"/><circle cx="30" cy="30" r="2"/><circle cx="42" cy="30" r="2"/><circle cx="18" cy="42" r="2"/><circle cx="30" cy="42" r="2"/><circle cx="42" cy="42" r="2"/></g>
+  </symbol>
+  <symbol id="i-test" viewBox="0 0 64 64">
+    <rect x="12" y="8" width="40" height="50" rx="6" fill="#fff8e8"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#7c5cff"/>
+    <g stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M19 24l3 3 5-6M19 36l3 3 5-6M19 48l3 3 5-6" stroke="#3ee6a6"/><path d="M32 25h13M32 37h13M32 49h9" stroke="#bfe0d4"/></g>
+  </symbol>
+  <symbol id="i-ders" viewBox="0 0 64 64">
+    <path d="M32 12L4 25l28 13 28-13z" fill="#7c5cff"/><path d="M16 31v11q16 9 32 0V31L32 38z" fill="#5b3fd6"/>
+    <path d="M56 27v14" stroke="#ffc83d" stroke-width="3"/><circle cx="56" cy="43" r="3.5" fill="#ffc83d"/>
+  </symbol>
+  <symbol id="i-hediye" viewBox="0 0 64 64">
+    <rect x="10" y="26" width="44" height="32" rx="4" fill="#ff5d73"/><rect x="7" y="19" width="50" height="11" rx="3" fill="#ff8597"/>
+    <rect x="28" y="19" width="8" height="39" fill="#ffc83d"/>
+    <path d="M32 19q-14-14-16-4t16 4q14-14 16-4t-16 4z" fill="none" stroke="#ffc83d" stroke-width="4"/>
+  </symbol>
+</svg>
+<style>
+.wrap{max-width:480px;margin:0 auto;padding:12px 14px 24px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brand{font-weight:800;font-size:15px;color:var(--mute)}.brand b{color:var(--sun)}
+.icon{min-height:40px;width:44px;padding:0;background:#1a5146;color:var(--ink);box-shadow:none;font-size:18px}
+.scr{display:none;flex:1;flex-direction:column}.scr.on{display:flex}
+h1{font-size:44px;line-height:1.02;margin:6px 0 6px;text-wrap:balance}
+h1 span{color:var(--sun)}
+.lead{color:var(--mute);margin:0 0 14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.grades button{background:#1a5146;color:var(--ink);box-shadow:0 5px 0 #061c18;font-size:22px;padding:8px 0;line-height:1.1}
+.grades button small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.grades button.sel{background:var(--sun);color:#2b1a00;box-shadow:0 5px 0 #c98f00}
+.grades button.sel small{color:#5a3b00}
+.how{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--vio);display:grid;place-items:center;font-style:normal;font-weight:800}
+.big{width:100%;font-size:22px;min-height:58px}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+.saved{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(62,230,166,.12);border:1px solid rgba(62,230,166,.4);display:none;gap:10px;align-items:center;justify-content:space-between}
+.saved.on{display:flex}
+.saved button{min-height:40px;padding:6px 14px;font-size:15px}
+.hero{position:relative;height:150px;margin:-4px 0 4px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><b>KNT Akademi</b> · Yılbaşı Görevi</div>
+    <button class="icon" id="snd" aria-label="Sesi aç/kapat">🔊</button>
+  </div>
+
+  <!-- BAŞLANGIÇ -->
+  <section class="scr on" id="s-start">
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
+        <g fill="#fff" opacity=".85"><circle cx="30" cy="20" r="2.5"/><circle cx="100" cy="50" r="1.5"/><circle cx="160" cy="18" r="2"/><circle cx="262" cy="34" r="1.5"/><circle cx="375" cy="22" r="2.5"/><circle cx="300" cy="112" r="1.5"/><circle cx="20" cy="115" r="2"/></g>
+        <path d="M0 150V134q60-14 130-4t150-2q70-9 120 6v16z" fill="#eaf6ff"/>
+        <path d="M200 14l30 40h-14l30 38h-16l32 40h-124l32-40h-16l30-38h-14z" fill="#2fa36b"/>
+        <rect x="191" y="128" width="18" height="14" fill="#7a4a2b"/>
+        <path d="M200 0l4.5 9.5 10.5 1.3-7.7 7.2 2 10.4-9.3-5.1-9.3 5.1 2-10.4-7.7-7.2 10.5-1.3z" fill="#ffc83d"/>
+        <g fill="#ff5d73"><circle cx="190" cy="58" r="6"/><circle cx="222" cy="98" r="6"/><circle cx="170" cy="120" r="6"/></g>
+        <g fill="#ffc83d"><circle cx="213" cy="66" r="5"/><circle cx="178" cy="93" r="5"/><circle cx="232" cy="122" r="5"/></g>
+        <g><path d="M70 36v22" stroke="#bfe0d4" stroke-width="2"/><rect x="63" y="56" width="14" height="9" fill="#ffc83d"/><circle cx="70" cy="93" r="30" fill="#d93a52"/><text x="70" y="104" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#fff">56</text></g>
+        <g><path d="M330 16v22" stroke="#bfe0d4" stroke-width="2"/><rect x="323" y="36" width="14" height="9" fill="#ffc83d"/><circle cx="330" cy="71" r="28" fill="#2f8fd6"/><text x="330" y="81" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#fff">48</text></g>
+      </svg>
+    </div>
+    <h1>Yılbaşı <span>Görevi</span></h1>
+    <p class="lead">Doğru cevabı taşıyan süsü yakala, yılbaşı ağacını süsle. Ağacı tamamla, hediye kodunu kazan!</p>
+
+    <div class="card" style="margin-bottom:14px;padding:12px"><strong>Kazanabileceğin hediyeler 🎁</strong><ul class="prizes" id="prizes0"></ul></div>
+    <div class="saved" id="savedBox"><span>🎟️ Bir kodun zaten var!</span><button id="showSaved">Kodumu göster</button></div>
+
+    <div class="card">
+      <strong>Kaçıncı sınıftasın?</strong>
+      <div class="grades" id="grades">
+        <button data-g="4">4<small>sınıf</small></button>
+        <button data-g="5">5<small>sınıf</small></button>
+        <button data-g="6">6<small>sınıf</small></button>
+        <button data-g="7">7<small>sınıf</small></button>
+      </div>
+      <ul class="how">
+        <li><i>1</i><span>Yukarıdaki soruyu oku.</span></li>
+        <li><i>2</i><span>Kardan adamı parmağınla ya da ← → tuşlarıyla kaydır.</span></li>
+        <li><i>3</i><span>Kartopu at (❄️ ya da boşluk tuşu): buz sarkıtlarından kaç ya da vur, hediyeleri topla. Doğru cevaplı süsü yakala. <b id="goalTxt">12</b> doğru yap, <b id="canTxt">5</b> canın var!</span></li>
+      </ul>
+      <button class="big" id="startBtn" disabled>Sınıfını seç</button>
+    </div>
+    <p class="note" id="endNote"></p>
+  </section>
+
+  <!-- OYUN -->
+  <style>
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-bottom:6px}
+  .hearts{letter-spacing:2px;font-size:20px}
+  .prog{flex:1;height:12px;border-radius:8px;background:#1a5146;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#ff9d2e);border-radius:8px;transition:width .3s}
+  .q{background:#fff8e8;color:#0c2e2a;border-radius:18px;padding:8px 14px;text-align:center;font-weight:800;font-size:clamp(24px,7.5vw,34px);line-height:1.15;margin-bottom:8px;box-shadow:0 5px 0 #b7d9cc;min-height:58px;display:grid;place-items:center}
+  .q small{display:block;font-size:14px;font-weight:600;color:#2f6b5c}
+  .q.final{background:var(--sun);box-shadow:0 5px 0 #c98f00}
+  .q.long{font-size:clamp(18px,5.2vw,23px);line-height:1.2}
+  .cab{position:relative;flex:1;min-height:360px;border-radius:22px;overflow:hidden;border:3px solid #2b6b5b;background:#081f24;touch-action:none}
+  .cab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pad{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;margin-top:10px}
+  .pad button{min-height:60px;font-size:28px;background:#1a5146;color:var(--ink);box-shadow:0 5px 0 #061c18;touch-action:none;user-select:none;-webkit-user-select:none}
+  </style>
+  <section class="scr" id="s-game">
+    <div class="hud"><span class="hearts" id="hearts">❤️❤️❤️</span><div class="prog"><i id="bar"></i></div><span id="sc">0/12</span></div>
+    <div class="q" id="q" aria-live="polite">Hazır ol!</div>
+    <div class="cab" id="cab"><canvas id="cv"></canvas></div>
+    <div class="pad"><button id="L" aria-label="Sola">◀</button><button id="F" aria-label="Kartopu at">❄️ At</button><button id="R" aria-label="Sağa">▶</button></div>
+  </section>
+
+  <!-- KAYBETTİ -->
+  <section class="scr" id="s-lose">
+    <div class="card" style="text-align:center;margin-top:30px">
+      <div style="font-size:64px;line-height:1">⛄</div>
+      <h1 style="font-size:36px">Az kaldı!</h1>
+      <p class="lead" id="loseTxt"></p>
+      <button class="big" id="again">Tekrar dene</button>
+      <p class="note"><button class="ghost" id="toStart">Sınıfı değiştir</button></p>
+    </div>
+  </section>
+
+  <!-- KAZANDI -->
+  <style>
+  .ticket{position:relative;margin:8px 0 14px;background:var(--sun);color:#2b1a00;border-radius:22px;padding:18px 18px 16px;text-align:center;box-shadow:0 8px 0 #c98f00}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+  .ticket::before{left:-13px}.ticket::after{right:-13px}
+  .ticket .lab{font-weight:700;font-size:15px}
+  .code{font-size:clamp(26px,8.6vw,44px);font-weight:800;letter-spacing:1px;line-height:1.1;margin:4px 0 8px;white-space:nowrap}
+  .ticket hr{border:0;border-top:3px dashed rgba(43,26,0,.35);margin:10px 0}
+  .ticket .meta{font-size:14px;font-weight:600}
+  .prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+  .prizes li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 6px 8px;font-weight:700;font-size:14px;line-height:1.2;text-align:center;display:grid;justify-items:center;gap:6px}
+  .prizes svg,.prizes img{width:52px;height:52px;display:block;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+  .steps{margin:8px 0 0;padding-left:22px}
+  .event{display:grid;text-align:center;margin:0 0 14px;padding:14px;border-radius:20px;background:var(--vio);box-shadow:0 6px 0 #74162a}
+  .event span{font-weight:700;font-size:15px}
+  .wa{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:20px;background:#1faa59;color:#fff;text-decoration:none;box-shadow:0 6px 0 #127a3e}
+  .wa:active{transform:translateY(3px);box-shadow:0 3px 0 #127a3e}
+  .wa svg{flex:none;width:42px;height:42px}
+  .wa b{display:block;font-size:20px;line-height:1.15}.wa small{display:block;font-size:15px;font-weight:600;opacity:.95}.event b{font-size:clamp(22px,6.5vw,30px);line-height:1.15;color:#fff;text-wrap:balance}
+  </style>
+  <section class="scr" id="s-win">
+    <h1 style="font-size:38px;text-align:center;margin-top:4px">Ağaç <span>ışıl ışıl!</span> 🎄</h1>
+    <div class="ticket">
+      <div class="lab">Hediye kodun</div>
+      <div class="code" id="code">KNT-0000-0000</div>
+      <button class="ghost" id="copy" style="color:#2b1a00;border-color:rgba(43,26,0,.4);min-height:40px;padding:4px 16px;font-size:15px">Kodu kopyala</button>
+      <hr>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="event"><span>🎁 Hediyen hazır</span><b>Hemen gelebilirsin!</b><span>Kodunu al, velinle KNT Akademi'ye uğra.</span></div>
+    <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5 1-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.8 14.8 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>
+      <span><b>Velinle WhatsApp'tan gönder</b><small>Velin kodunu bize göndersin, geleceğinizi bilelim.</small></span>
+    </a>
+    <div class="card">
+      <strong>Şimdi ne yapacaksın?</strong>
+      <ol class="steps">
+        <li>Bu ekranın <b>ekran görüntüsünü al</b> ya da kodu bir kâğıda yaz.</li>
+        <li>Yukarıdaki yeşil düğmeyle kodunu <b>velinin telefonundan</b> bize gönder.</li>
+        <li id="whereLi"></li>
+        <li><b>Velinle birlikte gel!</b> Hediyen veline teslim edilir.</li>
+      </ol>
+      <strong style="display:block;margin-top:12px">Kodunda hangisi saklı? Gelince öğren! 🎁</strong>
+      <ul class="prizes" id="prizes"></ul>
+    </div>
+    <p class="note"><button class="ghost" id="playMore">Eğlence için tekrar oyna</button></p>
+  </section>
+</div>
+
+<script>
+{
+/* ===== AYARLAR — buradan değiştirebilirsiniz ===== */
+const CONFIG = {
+  hedef: 8,               // kazanmak için gereken doğru sayısı
+  can: 5,                 // can sayısı
+  whatsapp: "905441410909",   // velinin kodu göndereceği KNT WhatsApp hattı
+  adres: "KNT Akademi",
+  hediyeler: [            // foto: ileride gerçek ürün fotoğrafı (data:image/... ya da dosya adı) eklenebilir
+    { ad: "Serve kalem", ikon: "kalem", foto: "" },
+    { ad: "Hot Wheels araba", ikon: "araba", foto: "" },
+    { ad: "Pop it", ikon: "popit", foto: "" },
+    { ad: "Ücretsiz mizaç testi", ikon: "test", foto: "" },
+    { ad: "Ücretsiz özel ders", ikon: "ders", foto: "" },
+    { ad: "Çeşitli hediyeler", ikon: "hediye", foto: "" }
+  ],
+  tuz: "KNT-2027-yilbasi",   // hediye masası sayfası ile AYNI olmalı
+  sayac: "kntakademi.com-yilbasi"  // sayım adı (hediye masası ile AYNI). Boş bırakılırsa sayım yapılmaz.
+};
+const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/* ===== Kod üretimi ===== */
+const fnv = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
+const check = body => { let h = fnv(body + "|" + CONFIG.tuz), o = ""; for (let i = 0; i < 3; i++) { o += ALF[h % 32]; h = Math.floor(h / 32); } return o; };
+function makeCode(g) {
+  const r = new Uint32Array(4); crypto.getRandomValues(r);
+  const body = String(g) + [...r].map(x => ALF[x % 32]).join("");
+  const full = body + check(body);
+  return "KNT-" + full.slice(0, 4) + "-" + full.slice(4);
+}
+
+/* ===== Sayım: yalnızca "kaç oyun / kaç kod, hangi sınıf" sayılır, kişisel veri yok ===== */
+function report(olay) {
+  if (!CONFIG.sayac || !grade || !/(^|\.)kntakademi\.com$/.test(location.hostname)) return;
+  try { fetch(`https://abacus.jasoncameron.dev/hit/${CONFIG.sayac}/${olay}-${grade}`).catch(() => {}); } catch (e) {}
+}
+
+/* ===== Yardımcılar ===== */
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmt = n => { const s = (Math.round(n * 100) / 100).toString().replace(".", ","); return n < 0 ? "−" + s.slice(1) : s; };
+const par = n => n < 0 ? "(" + fmt(n) + ")" : fmt(n);
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+/* ===== Soru üreticileri (sınıfa göre) ===== */
+const Q = {
+  4: [
+    () => { const a = rnd(120, 680), b = rnd(100, 999 - a); return [`${a} + ${b}`, a + b]; },
+    () => { const a = rnd(300, 999), b = rnd(100, a - 50); return [`${a} − ${b}`, a - b]; },
+    () => { const a = rnd(3, 9), b = rnd(3, 9); return [`${a} × ${b}`, a * b]; },
+    () => { const a = rnd(2, 9), b = rnd(3, 9); return [`${a * b} ÷ ${a}`, b]; },
+    () => { const a = rnd(11, 30), b = rnd(2, 4); return [`${a} × ${b}`, a * b]; }
+  ],
+  5: [
+    () => { const a = rnd(12, 99), b = rnd(3, 9); return [`${a} × ${b}`, a * b]; },
+    () => { const b = rnd(3, 9), c = rnd(15, 111); return [`${b * c} ÷ ${b}`, c]; },
+    () => { const d = pick([2,3,4,5,6,8,10]), n = rnd(1, d - 1), k = rnd(2, 12); return [`${d * k} sayısının ${n}/${d} kadarı`, n * k]; },
+    () => { const a = rnd(11, 59), b = rnd(11, 49); return [`${fmt(a / 10)} + ${fmt(b / 10)}`, (a + b) / 10]; },
+    () => { const a = rnd(2, 20), b = rnd(2, 9), c = rnd(2, 9); return [`${a} + ${b} × ${c}`, a + b * c]; }
+  ],
+  6: [
+    () => { const a = -rnd(3, 15), b = rnd(2, 20); return [`${fmt(a)} + ${b}`, a + b]; },
+    () => { const a = rnd(2, 12), b = rnd(a + 1, 20); return [`${a} − ${b}`, a - b]; },
+    () => { const b = pick([2,3,4,5,10]), e = b === 10 ? rnd(2, 3) : b === 2 ? rnd(3, 6) : rnd(2, 3); return [`${b}${"⁰¹²³⁴⁵⁶"[e]}`, b ** e]; },
+    () => { const a = rnd(6, 15), b = rnd(1, a - 2), c = rnd(2, 9); return [`(${a} − ${b}) × ${c}`, (a - b) * c]; },
+    () => { const p = pick([10,20,25,50]), k = rnd(2, 12) * (100 / p === 4 ? 4 : 100 / p === 2 ? 2 : 10); return [`${k} sayısının %${p} kadarı`, k * p / 100]; }
+  ],
+  7: [
+    () => { const a = -rnd(2, 9), b = rnd(2, 9); return [`${par(a)} × ${b}`, a * b]; },
+    () => { const b = -rnd(2, 9), c = rnd(2, 9) * pick([1,-1]); return [`${par(b * c)} ÷ ${par(b)}`, c]; },
+    () => { const x = rnd(2, 15), a = rnd(3, 20); return [`x + ${a} = ${x + a}<small>x kaçtır?</small>`, x]; },
+    () => { const x = rnd(2, 12), a = rnd(2, 6), b = rnd(1, 15); return [`${a}x + ${b} = ${a * x + b}<small>x kaçtır?</small>`, x]; },
+    () => { const p = pick([5,15,30,40,60]), k = rnd(2, 9) * 20; return [`${k} sayısının %${p} kadarı`, k * p / 100]; },
+    () => { const a = -rnd(5, 20), b = -rnd(2, 15); return [`${fmt(a)} − ${par(b)}`, a - b]; }
+  ]
+};
+/* Resfebe: resim + harf = kelime. [ipucu, doğru, yanlış1, yanlış2] */
+const RES = [
+  ["🍯 + IK", "BALIK", "BALKON", "BALTA"],
+  ["🐎 + EŞ", "ATEŞ", "ATKI", "ATLAS"],
+  ["🌙 + NA", "AYNA", "AYVA", "AYRAN"],
+  ["🧂 + AK", "TUZAK", "TUZLUK", "TUZLU"],
+  ["🏠 + REN", "EVREN", "EVRAK", "EVLAT"],
+  ["✋ + MA", "ELMA", "ELMAS", "ELBİSE"],
+  ["❄️ + PUZ", "KARPUZ", "KARTAL", "KARTON"],
+  ["❄️ + TAL", "KARTAL", "KARTON", "KARPUZ"],
+  ["🧵 + EK", "İPEK", "İPLİK", "İNEK"],
+  ["💧 + CUK", "SUCUK", "SUSAM", "SULU"],
+  ["⚽ + RAK", "TOPRAK", "TOPAÇ", "TOPLAM"],
+  ["🏝️ + M", "ADAM", "ADANA", "ADIM"],
+  ["👁️ + LÜK", "GÖZLÜK", "GÖZDE", "GÖZLEM"],
+  ["🍵 + IR", "ÇAYIR", "ÇAKIL", "ÇAMUR"],
+  ["❄️ + IN + CA", "KARINCA", "KARPUZ", "KARTOPU"]
+];
+let resSira = [];
+function makeRes() {
+  if (!resSira.length) resSira = RES.map((_, i) => i).sort(() => Math.random() - .5);
+  const [ip, ans, a, b] = RES[resSira.pop()];
+  return { txt: `${ip} = ?<small>Resfebe: resim + harfler hangi kelime?</small>`, ans, opts: [ans, a, b].sort(() => Math.random() - .5), word: true };
+}
+/* Bilmeceler: [soru, doğru, yanlış1, yanlış2] */
+const BIL = [
+  ["Dışı yeşil, içi kırmızı, çekirdekleri kara", "KARPUZ", "ELMA", "KİRAZ"],
+  ["Dört ayağı var ama hiç yürüyemez", "MASA", "KEDİ", "TREN"],
+  ["Akrebi var ama kimseyi sokmaz", "SAAT", "KUTU", "DOLAP"],
+  ["Dişleri var ama hiç ısırmaz", "TARAK", "KAŞIK", "SİLGİ"],
+  ["İçinden aldıkça büyür", "ÇUKUR", "BALON", "KUTU"],
+  ["Bir küçük fıçı, içinde iki türlü turşu", "YUMURTA", "LİMON", "CEVİZ"],
+  ["Yer altında yağlı kayış", "YILAN", "SOLUCAN", "KÖSTEBEK"],
+  ["Kışın boynumuza sarılır, bizi sıcak tutar", "ATKI", "ÇORAP", "TERLİK"],
+  ["Sayfaları var, konuşmaz ama çok şey anlatır", "KİTAP", "KUTU", "MASA"],
+  ["Gündüz gökte parlar, akşam batar", "GÜNEŞ", "BULUT", "YILDIZ"]
+];
+/* Genel kültür ve fen: [soru, doğru, yanlış1, yanlış2] */
+const GK = [
+  ["Yeni yıl hangi ayın ilk günü başlar?", "OCAK", "ARALIK", "MART"],
+  ["Yılın son ayı hangisi?", "ARALIK", "OCAK", "KASIM"],
+  ["Kar tanelerinin genellikle kaç kolu vardır?", "6", "5", "8"],
+  ["Kuzey Yarım Küre'de yılbaşında hangi mevsim yaşanır?", "KIŞ", "YAZ", "BAHAR"],
+  ["Güneş sisteminin en büyük gezegeni hangisi?", "JÜPİTER", "MARS", "VENÜS"],
+  ["Güneş'e en yakın gezegen hangisi?", "MERKÜR", "MARS", "SATÜRN"],
+  ["“Kızıl gezegen” diye bilinen gezegen hangisi?", "MARS", "VENÜS", "JÜPİTER"],
+  ["Dünya'nın doğal uydusu hangisi?", "AY", "GÜNEŞ", "MARS"],
+  ["Bitkiler fotosentezle havaya hangi gazı verir?", "OKSİJEN", "AZOT", "HELYUM"],
+  ["Saf su kaç derecede donar?", "0 °C", "10 °C", "100 °C"],
+  ["Saf su deniz seviyesinde kaç derecede kaynar?", "100 °C", "50 °C", "200 °C"],
+  ["Türkiye'nin başkenti neresi?", "ANKARA", "İSTANBUL", "İZMİR"],
+  ["Türkiye'nin en yüksek dağı hangisi?", "AĞRI", "ERCİYES", "ULUDAĞ"],
+  ["Dünyanın en büyük okyanusu hangisi?", "PASİFİK", "HİNT", "ATLAS"],
+  ["Vücudumuzda kanı pompalayan organ hangisi?", "KALP", "MİDE", "BÖBREK"],
+  ["Nefes almamızı sağlayan organ hangisi?", "AKCİĞER", "KALP", "MİDE"],
+  ["Örümceğin kaç bacağı vardır?", "8", "6", "10"],
+  ["Böceklerin kaç bacağı vardır?", "6", "4", "8"],
+  ["Gökkuşağında kaç renk sayılır?", "7", "5", "9"],
+  ["Bir yılda kaç ay vardır?", "12", "10", "14"],
+  ["Mıknatıs hangisini çeker?", "DEMİR", "TAHTA", "CAM"],
+  ["Ses en hızlı hangi ortamda yayılır?", "KATI", "SIVI", "GAZ"],
+  ["Dünya kendi etrafında bir turu yaklaşık kaç saatte döner?", "24", "12", "365"],
+  ["Dünya Güneş'in etrafını yaklaşık kaç günde dolanır?", "365", "30", "24"]
+];
+/* Emoji soruları: [soru, doğru, yanlış1, yanlış2] */
+const EMO = [
+  ["Hangisi sebze?", "🥕", "🍎", "🍌"],
+  ["Hangisi meyve?", "🍓", "🥦", "🌽"],
+  ["Hangisi denizde yaşar?", "🐟", "🐶", "🐱"],
+  ["Hangisi uçar?", "✈️", "🚗", "🚌"],
+  ["Hangisi bir kuş?", "🦅", "🐄", "🐑"],
+  ["Hangisi bir çalgı?", "🎸", "⚽", "🎲"],
+  ["Hangisi kışın giyilir?", "🧤", "🩳", "🩴"],
+  ["Hangisi bir gezegen?", "🪐", "⭐", "☁️"],
+  ["Hangisi yumurtadan çıkar?", "🐣", "🐶", "🐴"],
+  ["Hangisi bir böcek?", "🐞", "🐸", "🐭"]
+];
+const sira = {};
+function sirali(ad, arr) { if (!sira[ad] || !sira[ad].length) sira[ad] = arr.map((_, i) => i).sort(() => Math.random() - .5); return arr[sira[ad].pop()]; }
+function bank(ad, arr, etiket, emoji) {
+  const [q, ans, a, b] = sirali(ad, arr);
+  return { txt: `${q}<small>${etiket}</small>`, ans, opts: [ans, a, b].sort(() => Math.random() - .5), word: !emoji, emoji };
+}
+function makeEmojiSay() {
+  const e = pick(["🐝", "⭐", "🍎", "🐟", "🎈", "🍪"]), a = rnd(2, 5), b = rnd(1, 4), ans = a + b;
+  const opts = [ans]; for (const v of [ans + 1, ans - 1, ans + 2, ans - 2].sort(() => Math.random() - .5)) if (opts.length < 3 && v > 0 && !opts.includes(v)) opts.push(v);
+  return { txt: `${e.repeat(a)} + ${e.repeat(b)} = ?<small>Kaç tane ${e} var?</small>`, ans, opts: opts.sort(() => Math.random() - .5) };
+}
+const yaz = v => typeof v === "string" ? v : fmt(v);
+let sonTur = "";
+function makeQ(g) {
+  let tur;
+  do {
+    const r = Math.random();
+    tur = r < .4 ? "mat" : r < .55 ? "res" : r < .7 ? "bil" : r < .88 ? "gk" : "emo";
+  } while (tur === sonTur && tur !== "mat" && Math.random() < .7);
+  sonTur = tur;
+  if (tur === "res") return makeRes();
+  if (tur === "bil") return bank("bil", BIL, "Bilmece: bil bakalım ne?");
+  if (tur === "gk") return bank("gk", GK, "Bilgi yarışması");
+  if (tur === "emo") return bank("emo", EMO, "Doğru resmi yakala!", true);
+  if (g <= 5 && Math.random() < .25) return makeEmojiSay();
+  const [txt, ans] = pick(Q[g])();
+  const pool = [ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, -ans, ans * 2, ans + 5]
+    .filter(v => v !== ans && Number.isFinite(v) && (g >= 6 || v >= 0));
+  const opts = [ans]; while (opts.length < 3) { const v = pick(pool); if (!opts.includes(v)) opts.push(v); }
+  return { txt, ans, opts: opts.sort(() => Math.random() - .5) };
+}
+
+/* ===== Ses ===== */
+let AC = null, muted = store.get("knt_mute") === true;
+$("snd").textContent = muted ? "🔇" : "🔊";
+function beep(f, d = .12, type = "square", vol = .06, slide = 0) {
+  if (muted) return; try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = { ok(){ beep(523,.1); setTimeout(()=>beep(784,.15),90); }, bad(){ beep(200,.3,"sawtooth",.07,.5); }, win(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.08),i*140)); }, miss(){ beep(330,.15,"triangle",.05,.7); },
+  combo(){ [660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.12,"square",.05),i*70)); },
+  star(){ [880,1320].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.07),i*90)); },
+  final(){ [392,523,659,784,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,"triangle",.07),i*120)); } };
+$("snd").onclick = () => { muted = !muted; store.set("knt_mute", muted); $("snd").textContent = muted ? "🔇" : "🔊"; };
+
+/* ===== Ekranlar ===== */
+const show = id => { document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); };
+let grade = store.get("knt_grade");
+$("goalTxt").textContent = CONFIG.hedef; $("canTxt").textContent = CONFIG.can;
+function paintGrades() {
+  document.querySelectorAll("#grades button").forEach(b => b.classList.toggle("sel", +b.dataset.g === grade));
+  $("startBtn").disabled = !grade; $("startBtn").textContent = grade ? "Ağacı süslemeye başla! 🎄" : "Sınıfını seç";
+}
+$("grades").onclick = e => { const b = e.target.closest("button"); if (!b) return; grade = +b.dataset.g; store.set("knt_grade", grade); paintGrades(); beep(660, .06); };
+paintGrades();
+function paintPrizes(id) {
+  $(id).innerHTML = CONFIG.hediyeler.map(h => `<li>${h.foto ? `<img src="${h.foto}" alt="">` : `<svg aria-hidden="true"><use href="#i-${h.ikon}"/></svg>`}<span>${h.ad}</span></li>`).join("");
+}
+paintPrizes("prizes0");
+function paintSaved() { $("savedBox").classList.toggle("on", !!store.get("knt_kod_yilbasi")); }
+paintSaved();
+$("showSaved").onclick = () => showWin(store.get("knt_kod_yilbasi"));
+$("endNote").innerHTML = `🎁 Kodun çıktığı an hediyeni almaya gelebilirsin · ${CONFIG.adres}`;
+
+/* ===== Oyun motoru ===== */
+const cv = $("cv"), cx = cv.getContext("2d"), cab = $("cab");
+let W = 400, H = 560, DPR = 1;
+function fit() {
+  const r = cab.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+const ro = new ResizeObserver(fit); ro.observe(cab);
+const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * .8 + .2 }));
+
+let S = null, raf = 0, last = 0;
+function newGame() {
+  S = { score: 0, lives: CONFIG.can, x: W / 2, tx: null, dir: 0, wave: null, q: null, parts: [], pops: [], shake: 0, flash: 0, wait: .8, over: false, t: 0, streak: 0, balls: [], foes: [], gifts: [], cd: 0, stun: 0, puan: 0, nFoe: 2.5, nGift: 1.5, shield: false, star: null, final: false, glow: 0 };
+  report("oyun"); show("s-game"); fit(); S.x = W / 2; hud(); $("q").textContent = "Hazır ol!";
+  cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
+}
+const speed = () => (H / 6) * (1 + Math.floor(S.score / 2) * .1) * (grade >= 6 ? 1.1 : 1);
+function spawn(keep) {
+  if (!keep) S.q = makeQ(grade);
+  S.final = S.score === CONFIG.hedef - 1;
+  $("q").innerHTML = (S.final ? "⭐ SON SÜS! " : "") + S.q.txt + (S.q.txt.includes("<small>") ? "" : " = ?");
+  $("q").classList.toggle("final", S.final);
+  $("q").classList.toggle("long", S.q.txt.replace(/<small>.*$/, "").length > 20 && !S.q.txt.includes("🐝") && !/[⭐🍎🐟🎈🍪]{3}/u.test(S.q.txt));
+  let r = S.q.word ? Math.min(46, W / 7.4) : S.q.emoji ? Math.min(40, W / 8) : Math.min(36, W / 8);
+  if (S.final) { r = Math.min(r * 1.25, W / 7.6); if (!keep) sfx.final(); }
+  S.wave = S.q.opts.map((v, i) => ({ v, x: W * (1 + 2 * i) / 6, x0: W * (1 + 2 * i) / 6, y: -r - 10, r, rot: Math.random() * 6, hue: S.final ? 1 : pick([0, 2, 3]) }));
+  /* kalkan yıldızı: kalkanı yokken, ara sıra, cevaplardan biraz sonra düşer */
+  if (!S.final && !S.shield && !S.star && S.score >= 1 && Math.random() < .3) {
+    S.star = { x: W * (1 + 2 * rnd(0, 2)) / 6, y: -r - 10 - H * .28, r: Math.min(22, W / 16), rot: 0 };
+  }
+}
+function hud() {
+  $("hearts").textContent = "❤️".repeat(S.lives) + "🖤".repeat(CONFIG.can - S.lives) + (S.shield ? " 🛡️" : "");
+  $("sc").textContent = `${S.score}/${CONFIG.hedef} · ⭐${S.puan}`; $("bar").style.width = (S.score / CONFIG.hedef * 100) + "%";
+}
+function burst(x, y, col, n = 18) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 60 + Math.random() * 180; S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: .7, col }); } }
+function pop(txt, col) { S.pops.push({ txt, col, y: H * .45, l: 1.2 }); }
+
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); draw(); if (!S.over) raf = requestAnimationFrame(loop);
+}
+function update(dt) {
+  S.t += dt;
+  const rw = Math.max(26, W * .07), ry = H - 58;
+  if (S.stun > 0) { S.stun -= dt; S.tx = null; }
+  else if (S.dir) { S.x += S.dir * W * .9 * dt; S.tx = null; }
+  else if (S.tx !== null) S.x += (S.tx - S.x) * Math.min(1, dt * 14);
+  S.x = Math.max(rw, Math.min(W - rw, S.x));
+  if (S.wait > 0) { S.wait -= dt; if (S.wait <= 0 && !S.over) spawn(S.keep); }
+  else if (S.wave) {
+    const v = speed();
+    for (const m of S.wave) {
+      m.y += v * dt; m.rot += dt * .6;
+      if (S.score >= 3) m.x = m.x0 + Math.sin(S.t * 2.4) * Math.min(W * .07, W / 6 - m.r);
+      if (Math.abs(m.x - S.x) < m.r + rw * .6 && m.y + m.r > ry - 34 && m.y - m.r < ry + 20) { hit(m); break; }
+    }
+    if (S.wave && S.wave.every(m => m.y - m.r > H)) { S.wave = null; S.keep = true; S.wait = .5; pop("Kaçırdın, tekrar!", "#bfe0d4"); sfx.miss(); }
+  }
+  if (S.star) {
+    const st = S.star; st.y += speed() * dt; st.rot += dt * 3;
+    if (Math.abs(st.x - S.x) < st.r + rw * .7 && st.y + st.r > ry - 34 && st.y - st.r < ry + 20) {
+      S.star = null; S.shield = true; burst(st.x, st.y, "#ffc83d", 22); pop("⭐ Kalkan kazandın!", "#ffc83d"); sfx.star(); hud();
+    } else if (st.y - st.r > H) S.star = null;
+  }
+  action(dt, rw, ry);
+  S.glow = Math.max(0, S.glow - dt);
+  S.parts = S.parts.filter(p => (p.l -= dt) > 0); for (const p of S.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; }
+  S.pops = S.pops.filter(p => (p.l -= dt) > 0); for (const p of S.pops) p.y -= 30 * dt;
+  S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt);
+}
+function throwBall() {
+  if (!S || S.over || S.cd > 0 || S.stun > 0) return;
+  S.cd = .28; S.balls.push({ x: S.x, y: H - 100 }); beep(900, .07, "triangle", .04, .5);
+}
+function action(dt, rw, ry) {
+  S.cd -= dt; S.nFoe -= dt; S.nGift -= dt;
+  const rastgele = () => 24 + Math.random() * (W - 48);
+  if (S.nFoe <= 0) { S.foes.push({ x: rastgele(), y: -30, v: H * (.34 + Math.random() * .16 + S.score * .012) }); S.nFoe = Math.max(.7, 1.7 - S.score * .13); }
+  if (S.nGift <= 0) { S.gifts.push({ x: rastgele(), y: -30, v: H * .22, c: pick(["#d93a52", "#2f8fd6", "#1f8a5b"]) }); S.nGift = 2.4 + Math.random() * 2; }
+  for (const b of S.balls) {
+    b.y -= H * 1.3 * dt;
+    for (const [list, puan, col] of [[S.foes, 20, "#9ff0ff"], [S.gifts, 50, "#ffc83d"]]) {
+      const t = list.find(o => !o.dead && Math.abs(o.x - b.x) < 24 && Math.abs(o.y - b.y) < 26);
+      if (t && !b.dead) { t.dead = b.dead = true; S.puan += puan; burst(t.x, t.y, col, 14); beep(puan > 20 ? 1200 : 600, .1, "square", .05, 1.5); hud(); }
+    }
+  }
+  S.balls = S.balls.filter(b => !b.dead && b.y > -20);
+  const degdi = o => Math.abs(o.x - S.x) < rw * .9 && o.y > ry - 40 && o.y < ry + 30;
+  for (const o of S.foes) {
+    o.y += o.v * dt;
+    if (!o.dead && degdi(o)) {
+      o.dead = true; burst(o.x, o.y, "#9ff0ff", 18);
+      if (S.shield) pop("🛡️ Kalkan korudu!", "#ffc83d");
+      else { S.stun = .8; S.streak = 0; S.shake = .35; sfx.bad(); pop("Dondun! 🥶", "#9ff0ff"); }
+    }
+  }
+  for (const o of S.gifts) {
+    o.y += o.v * dt;
+    if (!o.dead && degdi(o)) { o.dead = true; S.puan += 50; burst(o.x, o.y, "#ffc83d", 16); pop("+50 🎁", "#ffc83d"); sfx.star(); hud(); }
+  }
+  S.foes = S.foes.filter(o => !o.dead && o.y < H + 30); S.gifts = S.gifts.filter(o => !o.dead && o.y < H + 30);
+}
+function drawAction() {
+  for (const o of S.foes) {
+    cx.fillStyle = "#bfeaff"; cx.strokeStyle = "#2f8fd6"; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(o.x - 13, o.y - 24); cx.lineTo(o.x + 13, o.y - 24); cx.lineTo(o.x + 4, o.y - 2); cx.lineTo(o.x, o.y + 22); cx.lineTo(o.x - 5, o.y - 2); cx.closePath(); cx.fill(); cx.stroke();
+  }
+  for (const o of S.gifts) {
+    cx.fillStyle = o.c; cx.fillRect(o.x - 15, o.y - 12, 30, 26); cx.fillStyle = "#ffc83d"; cx.fillRect(o.x - 3, o.y - 12, 6, 26); cx.fillRect(o.x - 17, o.y - 15, 34, 6);
+    cx.strokeStyle = "#ffc83d"; cx.lineWidth = 3; cx.beginPath(); cx.arc(o.x - 6, o.y - 19, 5, 0, 6.28); cx.arc(o.x + 6, o.y - 19, 5, 0, 6.28); cx.stroke();
+  }
+  cx.fillStyle = "#fff"; cx.strokeStyle = "#9cc3dd"; cx.lineWidth = 2;
+  for (const b of S.balls) { cx.beginPath(); cx.arc(b.x, b.y, 8, 0, 6.28); cx.fill(); cx.stroke(); }
+}
+function hit(m) {
+  const good = m.v === S.q.ans; S.wave = null; S.keep = false;
+  if (good) {
+    S.score++; S.streak++; S.puan += 100 * Math.min(5, S.streak); burst(m.x, m.y, "#3ee6a6", 24); sfx.ok(); S.wait = .55;
+    if (S.score >= CONFIG.hedef) {
+      for (let i = 0; i < 5; i++) burst(rnd(30, W - 30), rnd(60, H * .6), pick(["#ffc83d", "#3ee6a6", "#ff5d73", "#7c5cff", "#4fc3ff"]), 26);
+      pop("🎄 MUTLU YILLAR! 🎄", "#ffc83d"); S.glow = 1; hud(); S.over = true; draw(); setTimeout(win, 900); return;
+    }
+    if (S.streak % 3 === 0) {
+      pop(`🔥 ${S.streak}${({ 3: "'lü", 6: "'lı", 9: "'lu", 12: "'li" })[S.streak] || "'li"} seri!`, "#ff9d2e"); S.glow = .8; sfx.combo();
+      for (let i = 0; i < 3; i++) burst(rnd(40, W - 40), rnd(80, H * .5), pick(["#ffc83d", "#ff9d2e", "#ff5d73"]), 16);
+    } else pop(pick(["Harika!", "Süper!", "Bravo!", "Tam isabet!"]), "#3ee6a6");
+  } else {
+    S.streak = 0; burst(m.x, m.y, "#ff5d73", 20); S.shake = .35; S.wait = 1.4;
+    if (S.shield) { S.shield = false; sfx.miss(); pop("🛡️ Kalkan korudu! Cevap: " + yaz(S.q.ans), "#ffc83d"); }
+    else {
+      S.lives--; S.flash = .3; sfx.bad(); pop("Doğru cevap: " + yaz(S.q.ans), "#ffc83d");
+      if (S.lives <= 0) { hud(); S.over = true; setTimeout(lose, 900); }
+    }
+  }
+  hud();
+}
+
+/* ===== Çizim ===== */
+const PAL = [["#ff8597", "#b3263b"], ["#ffe08a", "#e8930c"], ["#9ff0ff", "#2f8fd6"], ["#a8f0c6", "#1f8a5b"]];
+function draw() {
+  cx.save();
+  if (S.shake) cx.translate((Math.random() - .5) * 10, (Math.random() - .5) * 6);
+  cx.fillStyle = "#081f24"; cx.fillRect(-10, -10, W + 20, H + 20);
+  tree();
+  cx.fillStyle = "#eaf6ff"; cx.beginPath(); cx.moveTo(-10, H + 10); cx.lineTo(-10, H - 26); cx.quadraticCurveTo(W * .3, H - 44, W * .6, H - 28); cx.quadraticCurveTo(W * .85, H - 16, W + 10, H - 32); cx.lineTo(W + 10, H + 10); cx.fill();
+  for (const s of stars) { const y = (s.y * H + S.t * 34 * s.z) % H; cx.globalAlpha = s.z * .8; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(s.x * W + Math.sin(S.t * s.z + s.y * 9) * 8, y, s.z * 2.4, 0, 6.28); cx.fill(); }
+  cx.globalAlpha = 1;
+  if (S.glow) { const gg = cx.createRadialGradient(W / 2, H * .45, 10, W / 2, H * .45, W * .8); gg.addColorStop(0, `rgba(255,200,61,${S.glow * .35})`); gg.addColorStop(1, "rgba(255,200,61,0)"); cx.fillStyle = gg; cx.fillRect(0, 0, W, H); }
+  if (S.wave) for (const m of S.wave) planet(m);
+  if (S.star) starItem(S.star);
+  drawAction();
+  snowman(S.x, H - 58);
+  if (S.stun > 0) { cx.fillStyle = "rgba(159,240,255,.45)"; cx.beginPath(); cx.arc(S.x, H - 62, 38, 0, 6.28); cx.fill(); }
+  if (S.shield) { cx.strokeStyle = `rgba(79,195,255,${.55 + Math.sin(S.t * 6) * .25})`; cx.lineWidth = 4; cx.beginPath(); cx.arc(S.x, H - 64, Math.max(40, W * .1), 0, 6.28); cx.stroke(); }
+  for (const p of S.parts) { cx.globalAlpha = Math.max(0, p.l / .7); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, 4, 0, 6.28); cx.fill(); }
+  cx.globalAlpha = 1; cx.textAlign = "center";
+  for (const p of S.pops) { cx.globalAlpha = Math.min(1, p.l * 2); cx.font = `800 ${Math.min(34, W / 11, W * 1.5 / p.txt.length)}px "Baloo 2", system-ui, sans-serif`; cx.lineWidth = 6; cx.strokeStyle = "#081f24"; cx.strokeText(p.txt, W / 2, p.y); cx.fillStyle = p.col; cx.fillText(p.txt, W / 2, p.y); }
+  cx.globalAlpha = 1;
+  if (S.flash) { cx.fillStyle = `rgba(255,93,115,${S.flash})`; cx.fillRect(0, 0, W, H); }
+  cx.restore();
+}
+function starItem(st) {
+  cx.save(); cx.translate(st.x, st.y); cx.rotate(st.rot);
+  cx.fillStyle = "rgba(255,200,61,.25)"; cx.beginPath(); cx.arc(0, 0, st.r * 1.5, 0, 6.28); cx.fill();
+  cx.fillStyle = "#ffc83d"; cx.beginPath();
+  for (let i = 0; i < 10; i++) { const rr = i % 2 ? st.r * .45 : st.r, an = -Math.PI / 2 + i * Math.PI / 5; cx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+  cx.closePath(); cx.fill(); cx.restore();
+}
+function planet(m) {
+  if (S.final) { cx.strokeStyle = `rgba(255,200,61,${.5 + Math.sin(S.t * 5) * .3})`; cx.lineWidth = 4; cx.beginPath(); cx.arc(m.x, m.y, m.r + 6, 0, 6.28); cx.stroke(); }
+  const [a, b] = PAL[m.hue], g = cx.createRadialGradient(m.x - m.r * .35, m.y - m.r * .35, m.r * .1, m.x, m.y, m.r);
+  g.addColorStop(0, a); g.addColorStop(1, b);
+  cx.strokeStyle = "#ffe08a"; cx.lineWidth = 3; cx.beginPath(); cx.arc(m.x, m.y - m.r - 8, 5, 0, 6.28); cx.stroke();
+  cx.fillStyle = "#ffc83d"; cx.fillRect(m.x - m.r * .24, m.y - m.r - 6, m.r * .48, 9);
+  cx.fillStyle = g; cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.28); cx.fill();
+  cx.strokeStyle = "rgba(255,255,255,.35)"; cx.lineWidth = 3;
+  for (const k of [-.56, .56]) { cx.beginPath(); for (let i = 0; i <= 8; i++) { const px = m.x - m.r * .72 + i * m.r * .18; cx.lineTo(px, m.y + k * m.r + (i % 2 ? 4 : -4)); } cx.stroke(); }
+  const t = yaz(m.v);
+  cx.textAlign = "center"; cx.textBaseline = "middle";
+  if (S.q && S.q.emoji) { cx.globalAlpha = 1; cx.fillStyle = "#fff"; cx.font = `${Math.round(m.r * 1.05)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif`; cx.fillText(t, m.x, m.y + 3); return; }
+  const fs = typeof m.v === "string" ? Math.min(27, m.r * 1.7 / ([...t].length * .62)) : Math.min(m.r * (t.length > 3 ? .72 : .95), 34);
+  cx.font = `800 ${fs}px "Baloo 2", system-ui, sans-serif`;
+  cx.lineWidth = 5; cx.strokeStyle = "rgba(20,10,60,.75)"; cx.strokeText(t, m.x, m.y + 2); cx.fillStyle = "#fff"; cx.fillText(t, m.x, m.y + 2);
+}
+function snowman(x, y) {
+  const k = Math.max(.8, Math.min(1.25, W / 380));
+  const ball = (cy, r) => { cx.fillStyle = "#fff"; cx.strokeStyle = "#9cc3dd"; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, cy, r, 0, 6.28); cx.fill(); cx.stroke(); };
+  cx.save(); cx.translate(x, y); cx.scale(k, k); cx.rotate(S.dir * .12);
+  cx.strokeStyle = "#8a5a33"; cx.lineWidth = 4; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(-16, 0); cx.lineTo(-33, -16); cx.moveTo(16, 0); cx.lineTo(33, -16); cx.stroke();
+  ball(14, 21); ball(-14, 15);
+  cx.fillStyle = "#d93a52"; cx.fillRect(-14, -3, 28, 7); cx.fillRect(5, 0, 8, 18);
+  cx.fillStyle = "#0c2e2a"; for (const [a, b] of [[-5, -18], [5, -18], [0, 10], [0, 19]]) { cx.beginPath(); cx.arc(a, b, 2.2, 0, 6.28); cx.fill(); }
+  cx.fillStyle = "#ff8c2e"; cx.beginPath(); cx.moveTo(0, -15); cx.lineTo(14, -11); cx.lineTo(0, -9); cx.fill();
+  cx.fillStyle = "#d93a52"; cx.beginPath(); cx.moveTo(-14, -25); cx.quadraticCurveTo(0, -52, 20, -38); cx.lineTo(13, -25); cx.fill();
+  cx.fillStyle = "#fff"; cx.fillRect(-15, -28, 30, 6); cx.beginPath(); cx.arc(21, -37, 5, 0, 6.28); cx.fill();
+  cx.restore();
+}
+/* her doğru cevap ağaca bir süs ekler, hepsi tamamlanınca tepedeki yıldız yanar */
+function tree() {
+  const h = Math.min(H * .62, W * 1.05), base = H - 30, x = W / 2;
+  cx.save(); cx.globalAlpha = .5; cx.fillStyle = "#1f7a52";
+  for (const [top, bot, half] of [[1, .56, .2], [.76, .3, .28], [.5, .06, .36]]) { cx.beginPath(); cx.moveTo(x, base - h * top); cx.lineTo(x + h * half, base - h * bot); cx.lineTo(x - h * half, base - h * bot); cx.fill(); }
+  cx.fillStyle = "#7a4a2b"; cx.fillRect(x - h * .04, base - h * .06, h * .08, h * .08);
+  cx.globalAlpha = 1;
+  const yer = [[-.2, .13], [.17, .16], [-.02, .27], [-.13, .39], [.15, .4], [.02, .55], [-.07, .66], [.06, .76]];
+  for (let i = 0; i < Math.min(S.score, CONFIG.hedef); i++) {
+    const [dx, up] = yer[i % yer.length], c = ["#ff5d73", "#ffc83d", "#4fc3ff"][i % 3];
+    cx.fillStyle = c; cx.globalAlpha = .3 + Math.sin(S.t * 4 + i) * .12; cx.beginPath(); cx.arc(x + dx * h, base - up * h, 13, 0, 6.28); cx.fill();
+    cx.globalAlpha = .9; cx.beginPath(); cx.arc(x + dx * h, base - up * h, 6, 0, 6.28); cx.fill();
+  }
+  cx.restore();
+  starItem({ x, y: base - h, r: S.score >= CONFIG.hedef ? 22 : 12, rot: 0 });
+}
+
+/* ===== Kontroller ===== */
+addEventListener("keydown", e => { if (!S || S.over) return; if (["ArrowLeft", "a", "A"].includes(e.key)) S.dir = -1; if (["ArrowRight", "d", "D"].includes(e.key)) S.dir = 1; });
+addEventListener("keydown", e => { if (S && !S.over && [" ", "ArrowUp", "w", "W"].includes(e.key)) { e.preventDefault(); throwBall(); } });
+$("F").addEventListener("pointerdown", e => { e.preventDefault(); throwBall(); });
+addEventListener("keyup", e => { if (!S) return; if (["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key)) S.dir = 0; });
+const toX = e => { const r = cab.getBoundingClientRect(); return e.clientX - r.left; };
+cab.addEventListener("pointerdown", e => { if (S) { throwBall(); S.tx = toX(e); cab.setPointerCapture(e.pointerId); } });
+cab.addEventListener("pointermove", e => { if (S && e.buttons) S.tx = toX(e); });
+for (const [id, d] of [["L", -1], ["R", 1]]) {
+  const b = $(id);
+  b.addEventListener("pointerdown", e => { e.preventDefault(); if (S) S.dir = d; b.setPointerCapture(e.pointerId); });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => { if (S && S.dir === d) S.dir = 0; });
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && S && !S.over) { cancelAnimationFrame(raf); } else if (S && !S.over) { last = performance.now(); raf = requestAnimationFrame(loop); } });
+
+/* ===== Sonuçlar ===== */
+function lose() {
+  $("loseTxt").textContent = `${S.score} doğru yaptın, ${S.puan} puan topladın. Hedef ${CONFIG.hedef}! Bir daha dene, bu sefer başaracaksın.`;
+  show("s-lose");
+}
+function win() {
+  sfx.win();
+  let saved = store.get("knt_kod_yilbasi");
+  if (!saved) { saved = { code: makeCode(grade), grade, t: new Date().toLocaleDateString("tr-TR") }; store.set("knt_kod_yilbasi", saved); report("kod"); }
+  showWin(saved); paintSaved();
+}
+function showWin(s) {
+  if (!s) return;
+  $("code").textContent = s.code;
+  $("meta").textContent = `${s.grade}. sınıf görevi · ${s.t}`;
+  $("whereLi").innerHTML = `<b>Hemen gelebilirsin:</b> kodunla <b>${CONFIG.adres}</b>'ye uğra, hediyeni orada öğren!`;
+  const msg = `Merhaba, çocuğum KNT Yılbaşı Görevi'ni tamamladı. Hediye kodu: ${s.code} (${s.grade}. sınıf). Hediyesini almaya gelmek istiyoruz.`;
+  $("waBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  paintPrizes("prizes");
+  show("s-win");
+}
+$("waBtn").addEventListener("click", () => report("wa"));
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("code").textContent); $("copy").textContent = "Kopyalandı ✓"; } catch (e) { $("copy").textContent = "Ekran görüntüsü al"; } };
+$("startBtn").onclick = () => { beep(440, .05); document.fonts.load('800 20px "Baloo 2"').finally(newGame); };
+$("again").onclick = newGame;
+$("toStart").onclick = () => { show("s-start"); paintSaved(); };
+$("playMore").onclick = () => { show("s-start"); paintSaved(); };
+}
+</script>
+</body>
+</html>
